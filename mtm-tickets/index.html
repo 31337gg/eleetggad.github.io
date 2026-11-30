@@ -34,7 +34,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
 <button type="button" id="btn-mobile" aria-pressed="false">Mobile</button>
 </nav>
-<template id="tpl-main"><div style="min-height: 100%; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 56px 24px 72px">
+<template id="tpl-main"><div style="min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 56px 24px 72px">
 <div style="max-width: 1240px; margin: 0 auto">
 
 <header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
@@ -58,100 +58,104 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 </div>
 
-<div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
-
-<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="position: relative; flex: 1 1 440px; display: flex; flex-direction: column; text-align: left; font-size: 16px; color: #ffffff; cursor: pointer; padding: 32px 30px 30px; border-radius: 22px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
-<span style="display: flex; gap: 18px; align-items: flex-start; width: 100%">
-<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; margin-top: 6px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 400; line-height: 1.1; font-family: 'Goblin One', Figtree, serif; text-transform: uppercase">Museum<br>Only</span><span style="font-size: 19px; color: rgb(189, 189, 189)">Self-guided museum tour</span></span>
-<span data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; justify-content: normal; align-items: flex-end"><span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 2px">
-<span style="font-size: 36px; font-weight: 800; line-height: 1.1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">$32.99</span>
-<span style="font-size: 16px; color: #cfcfcf">per person</span>
-</span><span style="display: flex; align-items: center; margin-top: 0px"><img src="/_blob/fc46fcca505e859c11c00261462f3fa3" alt="Museum" width="44" height="44" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #121212; box-sizing: border-box"></span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-direction: column; gap: 30px">
+<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 26px 24px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px">
+<span style="font-family: 'Goblin One', Figtree, serif; font-size: 24px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Museum Only</span>
+<span style="font-size: 16px; color: #bdbdbd">Self-guided museum tour</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 5px 10px; border-radius: 999px; background: #222222; border: 1px solid #383838; color: #e6e6e6; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Valid for 1 month only</span>
 </span>
-<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin: 20px 0 0 46px; padding: 10px 18px; border-radius: 12px; background: #222222; border: 1px solid #353535; font-size: 18px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Valid for 1 month from purchase</span>
-<span style="display: block; height: 1px; background: #2e2e2e; margin: 26px 0 22px"></span>
-<span style="display: flex; flex-direction: column; gap: 12px; padding-left: 26px">
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Explore the museum at your own pace</span>
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>All fees included — no hidden charges</span>
+<span aria-hidden="true" style="width: 1px; align-self: stretch; background: #333333"></span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+<span style="font-size: 32px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{museumPrice}}</span>
+<span style="font-size: 13px; color: #bdbdbd">per person</span>
 </span>
 </button>
 
-<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="position: relative; flex: 1 1 440px; display: flex; flex-direction: column; text-align: left; font-size: 16px; color: #ffffff; cursor: pointer; padding: 32px 30px 26px; border-radius: 22px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
-<span style="position: absolute; top: -18px; right: 34px; padding: 8px 18px; border-radius: 999px; background: #ff2d2d; font-size: 15px; font-weight: 800; letter-spacing: .04em; box-shadow: 0 6px 20px rgba(255,45,45,.4)">BEST VALUE</span>
-<span style="display: flex; gap: 18px; align-items: flex-start; width: 100%">
-<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; margin-top: 6px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 22px; font-weight: 400; line-height: 1.1; font-family: &quot;Goblin One&quot;; text-transform: uppercase">Complete Experience</span>
-<span style="font-size: 19px; color: #cfc2c2">Museum + Audioguide + Ghost Hunting</span>
-
+<div style="position: relative">
+<span style="position: absolute; z-index: 2; top: -13px; left: 20px; padding: 6px 14px; border-radius: 999px; background: #ff2d2d; color: #ffffff; font-size: 13px; font-weight: 800; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(255,45,45,.45)">BEST VALUE</span>
+<span style="position: absolute; z-index: 2; top: -20px; right: 18px; display: flex; flex-direction: column; align-items: center; padding: 7px 13px 6px; border-radius: 12px; background: #ffffff; color: #d10f14; transform: rotate(4deg); box-shadow: 0 8px 24px rgba(255,40,40,.5), 0 0 0 2px #ff2d2d"><span style="font-size: 22px; font-weight: 900; line-height: 1; font-family: Figtree, Inter, sans-serif">50% OFF</span><span style="font-size: 11px; font-weight: 800; letter-spacing: .08em; margin-top: 3px">2ND TICKET</span></span>
+<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 52px 24px 26px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="font-family: 'Goblin One', Figtree, serif; font-size: 24px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Complete Experience</span>
+<span style="font-size: 16px; line-height: 1.35; color: #cfc2c2">Museum + Audioguide + Ghost Hunting Experience</span>
 </span>
-<span data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; justify-content: flex-start; align-items: flex-end"><span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
-
-<span style="font-size: 36px; font-weight: 800; line-height: 1.1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">$34.49</span>
-<span style="font-size: 15px; color: #e6d6d6; white-space: nowrap">online offer, per person</span>
-</span><span style="display: flex; align-items: center; margin-top: 0px"><img src="/_blob/fc46fcca505e859c11c00261462f3fa3" alt="Museum" width="44" height="44" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 3"><img src="/_blob/3c18503c5c7a56746bfd7ecdabb1b3a9" alt="Audioguide" width="44" height="44" style="width: 44px; height: 44px; margin-left: -12px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 2"><img src="/_blob/b706e6221d56cf8f0ac2ddd7dd914254" alt="Ghost hunting" width="44" height="44" style="width: 44px; height: 44px; margin-left: -12px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 1"></span></span>
+<span aria-hidden="true" style="width: 1px; align-self: stretch; background: rgba(255,90,90,.3)"></span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
+<span style="font-size: 12px; color: #b3a6a6; text-transform: uppercase; letter-spacing: .06em">Regular</span>
+<span style="font-size: 22px; font-weight: 700; color: #b3a6a6; text-decoration: line-through; text-decoration-thickness: 2px; line-height: 1.1; font-family: Figtree, Inter, sans-serif">{{regularPrice}}</span>
+<span style="font-size: 40px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{firstPrice}}</span>
+<span style="font-size: 13px; color: #e6d6d6">per person</span>
 </span>
-<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 0 46px">
-<span style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; background: rgba(255,45,45,.12); border: 1px solid rgba(255,70,70,.45); font-size: 18px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Never expires — visit anytime</span>
-<span style="padding: 7px 13px; border-radius: 999px; background: #d81f1f; font-size: 13px; font-weight: 800; letter-spacing: .03em; white-space: nowrap">50% OFF 2ND TICKET</span>
-</span>
-<span style="display: block; height: 1px; background: rgba(255,90,90,.22); margin: 22px 0 20px"></span>
-<span style="display: flex; flex-direction: column; gap: 12px; padding-left: 26px">
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Audioguide — immersive stories</span>
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Ghost Hunting Experience</span>
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Use your ticket anytime — no expiration</span>
-<span style="display: flex; align-items: center; gap: 16px; font-size: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>All fees included — no hidden charges</span>
-</span>
-<span style="display: block; margin-top: 20px; padding-top: 14px; border-top: 1px dashed rgba(255,90,90,.25); font-size: 14px; line-height: 1.45; color: #bfb0b0">Online offer: 1st ticket $34.49, 2nd ticket $17.24 (50% off). Each additional ticket is $45.99, the regular price.</span>
 </button>
 </div>
 
-<section aria-label="Order summary" style="margin-top: 48px; border-radius: 22px; border: 1px solid #2c2c2c; background: #171717; padding: 24px 28px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; justify-content: flex-start; flex-direction: row">
-<div style="flex: 1 1 340px; max-width: 380px; display: flex; align-items: center; gap: 14px; width: 333px">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<strong style="font-size: 22px; font-weight: 800; line-height: 1.15; white-space: nowrap">Bring a friend and save!</strong>
-<span style="font-size: 16px; line-height: 1.35; color: #d7d7d7">{{offerText}} <sc-if value="{{offerHasAction}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{offerAction}}" style="display: inline; margin-left: 4px; padding: 0; border: 0; background: transparent; color: #ff6a6a; font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap">{{offerActionLabel}}</button></sc-if></span>
+<ul style="list-style: none; margin: -4px 0 0; padding: 0 8px; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Everything in Museum Only</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Audioguide — immersive stories</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Ghost Hunting Experience</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 17px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Anytime ticket — never expires</li>
+</ul>
 </div>
 </div>
-<div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 54px; border: 1px solid #4a4a4a; border-radius: 14px; overflow: hidden; background: #1c1c1c">
-<button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 56px; border: 0; background: #1c1c1c; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 66px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 22px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
-<button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 56px; border: 0; background: #1c1c1c; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+<section aria-label="Order summary" style="flex: 1 1 380px; max-width: 460px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 22px; border: 1px solid #2a2a2a; background: #121212">
+<sc-if value="{{showFriend}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 14px; padding: 18px 18px; border-radius: 18px; border: 1px solid #4a1818; background: linear-gradient(135deg, #2b0c0c, #1a0808)">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<strong style="font-size: 20px; font-weight: 800; line-height: 1.2">Bring a friend and save!</strong>
+<span style="font-size: 15px; color: #d7d7d7">{{friendText}}</span>
+</span>
+<button type="button" onClick="{{friendAction}}" style="flex: none; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid #ff5a5a; background: #d81f1f; color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 0 18px rgba(255,34,34,.35); font-family: Figtree, Inter, sans-serif">{{friendBtn}}</button>
 </div>
-<span aria-hidden="true" style="width: 1px; align-self: stretch; min-height: 56px; background: #333333"></span>
-<div style="display: flex; align-items: center; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 20px; font-weight: 700">Total</strong><span style="font-size: 15px; color: rgb(189, 189, 189)"><span style="color: rgb(255, 154, 154); font-size: 14px; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></span></div>
-<div aria-live="polite" style="display: flex; flex-direction: row; gap: 2px">
-<span style="font-size: 40px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</span>
-<sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"></sc-if>
-</div>
-</div>
-<button type="button" onClick="{{buy}}" style="margin-left: auto; height: 66px; padding: 0 32px; border-radius: 16px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 22px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 14px; box-shadow: 0 0 30px rgba(255,34,34,.35)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>Buy Tickets</button>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 20px; padding-top: 12px; border-top: 1px solid #2a2a2a">
-<sc-if value="{{showPromoLink}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openPromo}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #ff6a6a; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Have a promo code?</button></sc-if>
-<sc-if value="{{showPromoField}}" hint-placeholder-val="{{false}}">
-<label for="promo-desktop" style="font-size: 16px; font-weight: 600; color: #cfcfcf">Promo code</label>
-<div style="display: flex; gap: 10px">
-<input id="promo-desktop" type="text" autocomplete="off" spellcheck="false" placeholder="Enter code" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{onCodeKey}}" aria-invalid="{{hasErr}}" style="width: 240px; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: #0f0f0f; color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">
-<button type="button" onClick="{{applyCode}}" style="height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid #ff4040; background: transparent; color: #ff6a6a; font-size: 16px; font-weight: 700; cursor: pointer">Apply</button>
-</div>
-<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 15px; color: #ff8080">{{err}}</span></sc-if>
 </sc-if>
-<sc-if value="{{hasApplied}}" hint-placeholder-val="{{false}}">
-<span style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(255,45,45,.14); border: 1px solid rgba(255,80,80,.5); font-size: 16px"><strong style="font-weight: 800; letter-spacing: .06em">{{appliedCode}}</strong><span style="color: #e0cfcf">{{appliedLabel}} applied</span><button type="button" aria-label="Remove promo code" onClick="{{removeCode}}" style="width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<strong style="font-size: 18px; font-weight: 600">Number of tickets</strong>
+<div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 48px; border: 1px solid #4a4a4a; border-radius: 14px; overflow: hidden; background: #1c1c1c">
+<button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</div>
+
+<div style="padding-top: 16px; border-top: 1px solid #2a2a2a; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<strong style="font-size: 24px; font-weight: 800">Total</strong>
+<span aria-live="polite" style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-size: 40px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageTotal}}</span>
+<sc-if value="{{hasPageStrike}}" hint-placeholder-val="{{true}}"><span style="font-size: 18px; color: #9a8d8d; text-decoration: line-through; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageStrike}}</span></sc-if>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 14px; background: #141414; border: 1px solid #262626">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Included</span>
+<sc-for list="{{pageLines}}" as="p" hint-placeholder-count="3">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcf"><span>{{p.label}}</span><span style="white-space: nowrap; color: {{p.color}}; font-family: Figtree, Inter, sans-serif">{{p.amount}}</span></span>
+</sc-for>
+<span style="font-size: 12px; color: #8f8f8f">{{taxNote}}</span>
+</div>
+<sc-if value="{{hasNudge}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{inc}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed #ff4a4a; background: rgba(255,45,45,.08); color: #ffffff; cursor: pointer; text-align: left">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #ff2d2d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">{{nudgeTitle}}</strong><span style="font-size: 13px; color: #cfbcbc">{{nudgeSub}}</span></span>
+<strong style="flex: none; font-size: 22px; font-weight: 800; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{nextPrice}}</strong>
+</button>
 </sc-if>
 </div>
+
+<button type="button" onClick="{{buy}}" style="height: 64px; border-radius: 16px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 21px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 0 30px rgba(255,34,34,.35)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>Buy Tickets</button>
 </section>
+</div>
 
 </div>
 
 <sc-if value="{{showModal}}" hint-placeholder-val="{{false}}">
 <div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); backdrop-filter: blur(3px); display: flex; align-items: {{ovAlign}}; justify-content: {{ovJustify}}; padding: {{ovPad}}; box-sizing: border-box">
-<div role="dialog" aria-modal="true" aria-labelledby="flow-title" style="width: {{dlgW}}; max-width: 100%; height: {{dlgH}}; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #121212; border: 1px solid #2e2e2e; border-radius: {{dlgRadius}}; box-shadow: {{dlgShadow}}; padding: 20px 24px 28px">
+<div role="dialog" aria-modal="true" aria-labelledby="flow-title" style="width: {{dlgW}}; max-width: 100%; height: {{dlgH}}; max-height: 100%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border: 1px solid #2e2e2e; border-radius: {{dlgRadius}}; box-shadow: {{dlgShadow}}; padding: 20px 24px 28px">
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <button type="button" onClick="{{back}}" style="height: 40px; padding: 0 12px 0 6px; border-radius: 10px; border: 0; background: transparent; color: #cfcfcf; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Back</button>
@@ -227,6 +231,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 </sc-if>
 </div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{showPromoLink}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openPromo}}" style="align-self: flex-start; height: 36px; padding: 0; border: 0; background: transparent; color: #ff6a6a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Have a promo code?</button></sc-if>
+<sc-if value="{{showPromoField}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 8px">
+<input id="promo-code" type="text" aria-label="Promo code" autocomplete="off" spellcheck="false" placeholder="Promo code" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{onCodeKey}}" aria-invalid="{{hasErr}}" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: #0f0f0f; color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">
+<button type="button" onClick="{{applyCode}}" style="flex: none; height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid #ff4040; background: transparent; color: #ff6a6a; font-size: 15px; font-weight: 700; cursor: pointer">Apply</button>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #ff8080">{{err}}</span></sc-if>
+</sc-if>
+<sc-if value="{{hasApplied}}" hint-placeholder-val="{{false}}">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; background: rgba(255,45,45,.14); border: 1px solid rgba(255,80,80,.5); font-size: 14px"><strong style="font-weight: 800; letter-spacing: .06em">{{appliedCode}}</strong><span style="color: #e0cfcf">{{appliedLabel}}</span><button type="button" aria-label="Remove promo code" onClick="{{removeCode}}" style="width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+</sc-if>
+</div>
 <div style="border-radius: 14px; border: 1px solid #2a2a2a; background: #161616; padding: 16px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
@@ -234,9 +251,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </sc-for>
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a">
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total</strong><span style="font-size: 13px; color: #a8a8a8">All fees included</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total to pay</strong><span style="font-size: 13px; color: #a8a8a8">{{totalNote}}</span></span>
 <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
 </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" aria-label="Pay with Apple Pay" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 52px; border-radius: 12px; border: 1px solid #3a3a3a; background: #000000; color: #ffffff; font-size: 17px; font-weight: 700; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-top: -3px"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg>Pay</button>
+<button type="button" aria-label="Pay with Google Pay" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; gap: 8px; height: 52px; border-radius: 12px; border: 0; background: #ffffff; color: #1f1f1f; font-size: 17px; font-weight: 700; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg>Pay</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #8f8f8f"><span aria-hidden="true" style="flex: 1; height: 1px; background: #2a2a2a"></span>or pay by card<span aria-hidden="true" style="flex: 1; height: 1px; background: #2a2a2a"></span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 86px 70px; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; background: #0f0f0f">
+<input type="text" inputmode="numeric" autocomplete="cc-number" aria-label="Card number" placeholder="Card number" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #ffffff; font-size: 16px">
+<input type="text" inputmode="numeric" autocomplete="cc-exp" aria-label="Expiry date" placeholder="MM/YY" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 10px; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #ffffff; font-size: 16px">
+<input type="text" inputmode="numeric" autocomplete="cc-csc" aria-label="Security code" placeholder="CVC" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 10px; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #ffffff; font-size: 16px">
 </div>
 <button type="button" style="height: 58px; border-radius: 14px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 0 24px rgba(255,34,34,.3)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Pay <span style="font-family: Figtree, Inter, sans-serif">{{grand}}</span></button>
 <span style="text-align: center; font-size: 13px; color: #9a9a9a">Secure payment. Tickets arrive by email right after checkout.</span>
@@ -251,7 +278,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 </sc-if>
 </div></template>
-<template id="tpl-mobile"><div style="width: 390px; min-height: 1640px; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 36px 16px 32px">
+<template id="tpl-mobile"><div style="width: 390px; min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 36px 16px 32px">
 
 <header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: .38em; color: #ff3030; padding-left: .38em">TICKETS</span>
@@ -274,108 +301,99 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 </div>
 
-<div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-direction: column; gap: 30px">
-
-<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="position: relative; display: flex; flex-direction: column; text-align: left; font-size: 15px; color: #ffffff; cursor: pointer; padding: 22px 18px 20px; border-radius: 18px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
-<span style="display: flex; gap: 12px; align-items: flex-start; width: 100%">
-<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 18px; font-weight: 400; line-height: 1.15; font-family: 'Goblin One', Figtree, serif; text-transform: uppercase">Museum<br>Only</span>
-<span style="font-size: 15px; color: #bdbdbd">Self-guided museum tour</span>
-<span style="display: flex; align-items: center; margin-top: 6px"><img src="/_blob/fc46fcca505e859c11c00261462f3fa3" alt="Museum" width="36" height="36" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #121212; box-sizing: border-box"></span>
+<div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-direction: column; gap: 26px">
+<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 18px 14px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px">
+<span style="font-family: 'Goblin One', Figtree, serif; font-size: 17px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Museum Only</span>
+<span style="font-size: 14px; color: #bdbdbd">Self-guided museum tour</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 5px 10px; border-radius: 999px; background: #222222; border: 1px solid #383838; color: #e6e6e6; font-size: 12px; font-weight: 600"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Valid for 1 month only</span>
 </span>
+<span aria-hidden="true" style="width: 1px; align-self: stretch; background: #333333"></span>
 <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
-<span style="font-size: 24px; font-weight: 800; line-height: 1.15; white-space: nowrap; font-family: Figtree, Inter, sans-serif">$32.99</span>
-<span style="font-size: 13px; color: #cfcfcf">per person</span>
-</span>
-</span>
-<span style="display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 14px; border-radius: 12px; background: #222222; border: 1px solid #353535; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Valid for 1 month from purchase</span>
-<span style="display: block; height: 1px; background: #2e2e2e; margin: 18px 0 16px"></span>
-<span style="display: flex; flex-direction: column; gap: 12px">
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Explore the museum at your own pace</span>
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>All fees included — no hidden charges</span>
+<span style="font-size: 24px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{museumPrice}}</span>
+<span style="font-size: 12px; color: #bdbdbd">per person</span>
 </span>
 </button>
 
-<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="position: relative; display: flex; flex-direction: column; text-align: left; font-size: 15px; color: #ffffff; cursor: pointer; padding: 24px 18px 18px; border-radius: 18px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
-<span style="position: absolute; top: -14px; right: 18px; padding: 6px 14px; border-radius: 999px; background: #ff2d2d; font-size: 13px; font-weight: 800; letter-spacing: .04em; box-shadow: 0 6px 18px rgba(255,45,45,.4)">BEST VALUE</span>
-<span style="display: flex; gap: 12px; align-items: flex-start; width: 100%">
-<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 18px; font-weight: 400; line-height: 1.15; font-family: 'Goblin One', Figtree, serif; text-transform: uppercase">Complete Experience</span>
-<span style="font-size: 14px; line-height: 1.35; color: #cfc2c2">Museum + Audioguide + Ghost Hunting</span>
-<span style="display: flex; align-items: center; margin-top: 6px"><img src="/_blob/fc46fcca505e859c11c00261462f3fa3" alt="Museum" width="36" height="36" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 3; background-color: #201414"><img src="/_blob/3c18503c5c7a56746bfd7ecdabb1b3a9" alt="Audioguide" width="36" height="36" style="width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 2"><img src="/_blob/b706e6221d56cf8f0ac2ddd7dd914254" alt="Ghost hunting" width="36" height="36" style="width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; object-fit: cover; background: #201414; border: 2px solid #1a0909; box-sizing: border-box; position: relative; z-index: 1"></span>
+<div style="position: relative">
+<span style="position: absolute; z-index: 2; top: -13px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #ff2d2d; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(255,45,45,.45)">BEST VALUE</span>
+<span style="position: absolute; z-index: 2; top: -20px; right: 12px; display: flex; flex-direction: column; align-items: center; padding: 7px 13px 6px; border-radius: 12px; background: #ffffff; color: #d10f14; transform: rotate(4deg); box-shadow: 0 8px 24px rgba(255,40,40,.5), 0 0 0 2px #ff2d2d"><span style="font-size: 19px; font-weight: 900; line-height: 1; font-family: Figtree, Inter, sans-serif">50% OFF</span><span style="font-size: 10px; font-weight: 800; letter-spacing: .08em; margin-top: 3px">2ND TICKET</span></span>
+<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 30px 14px 18px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="font-family: 'Goblin One', Figtree, serif; font-size: 17px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Complete Experience</span>
+<span style="font-size: 14px; line-height: 1.35; color: #cfc2c2">Museum + Audioguide + Ghost Hunting Experience</span>
 </span>
+<span aria-hidden="true" style="width: 1px; align-self: stretch; background: rgba(255,90,90,.3)"></span>
 <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
-<span style="font-size: 12px; color: #b3a6a6; white-space: nowrap">Regular <span style="font-family: Figtree, Inter, sans-serif">$45.99</span></span>
-<span style="font-size: 24px; font-weight: 800; line-height: 1.15; white-space: nowrap; font-family: Figtree, Inter, sans-serif">$34.49</span>
-<span style="font-size: 12px; color: #e6d6d6; white-space: nowrap">online offer</span>
+<span style="font-size: 11px; color: #b3a6a6; text-transform: uppercase; letter-spacing: .06em">Regular</span>
+<span style="font-size: 19px; font-weight: 700; color: #b3a6a6; text-decoration: line-through; text-decoration-thickness: 2px; line-height: 1.1; font-family: Figtree, Inter, sans-serif">{{regularPrice}}</span>
+<span style="font-size: 30px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{firstPrice}}</span>
+<span style="font-size: 12px; color: #e6d6d6">per person</span>
 </span>
-</span>
-<span style="align-self: flex-start; margin: 12px 0 0 36px; padding: 5px 11px; border-radius: 999px; background: #d81f1f; font-size: 12px; font-weight: 800; letter-spacing: .03em; white-space: nowrap">50% OFF 2ND TICKET</span>
-<span style="display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(255,45,45,.12); border: 1px solid rgba(255,70,70,.45); font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Never expires — visit anytime</span>
-<span style="display: block; height: 1px; background: rgba(255,90,90,.22); margin: 18px 0 16px"></span>
-<span style="display: flex; flex-direction: column; gap: 12px">
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Audioguide — immersive stories</span>
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Ghost Hunting Experience</span>
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Use your ticket anytime — no expiration</span>
-<span style="display: flex; align-items: center; gap: 12px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>All fees included — no hidden charges</span>
-</span>
-<span style="display: block; margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,90,90,.25); font-size: 13px; line-height: 1.45; color: #bfb0b0">Online offer: 1st ticket $34.49, 2nd ticket $17.24 (50% off). Each additional ticket is $45.99, the regular price.</span>
 </button>
 </div>
 
-<section aria-label="Order summary" style="margin-top: 28px; border-radius: 18px; border: 1px solid #2a2a2a; background: #141414; padding: 14px 14px 18px">
-<div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,45,45,.18), rgba(255,45,45,.06)); border: 1px solid rgba(255,70,70,.38)">
-<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
-<div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 3px">
-<strong style="font-size: 19px; font-weight: 800; line-height: 1.2">Bring a friend and save!</strong>
-<span style="font-size: 14px; line-height: 1.35; color: #ecdcdc">{{offerText}}</span>
-<sc-if value="{{offerHasAction}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{offerAction}}" style="margin-top: 6px; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #ff4040; background: rgba(0,0,0,.25); color: #ff7a7a; font-size: 14px; font-weight: 700; cursor: pointer">{{offerActionLabel}}</button></sc-if>
-</div>
-<sc-if value="{{offerApplied}}" hint-placeholder-val="{{true}}"></sc-if>
+<ul style="list-style: none; margin: -6px 0 0; padding: 0 6px; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; align-items: center; gap: 14px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Everything in Museum Only</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Audioguide — immersive stories</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Ghost Hunting Experience</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Anytime ticket — never expires</li>
+</ul>
 </div>
 
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px">
-<strong style="font-size: 16px; font-weight: 700">Tickets</strong>
-<div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 48px; border: 1px solid #4a4a4a; border-radius: 12px; overflow: hidden; background: #1c1c1c">
-<button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 48px; border: 0; background: #1c1c1c; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 52px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 20px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
-<button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 48px; border: 0; background: #1c1c1c; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
-</div>
-</div>
-
-<div style="margin-top: 14px; padding-top: 6px; border-top: 1px solid #262626">
-<sc-if value="{{showPromoLink}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openPromo}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #ff6a6a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Have a promo code?</button></sc-if>
-<sc-if value="{{showPromoField}}" hint-placeholder-val="{{false}}">
-<label for="promo-mobile" style="display: block; font-size: 14px; font-weight: 600; color: #cfcfcf; margin-bottom: 8px">Promo code</label>
-<div style="display: flex; gap: 8px">
-<input id="promo-mobile" type="text" autocomplete="off" spellcheck="false" placeholder="Enter code" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{onCodeKey}}" aria-invalid="{{hasErr}}" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: #120606; color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">
-<button type="button" onClick="{{applyCode}}" style="flex: none; height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #ff4040; background: transparent; color: #ff6a6a; font-size: 16px; font-weight: 700; cursor: pointer">Apply</button>
-</div>
-<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="display: block; margin-top: 8px; font-size: 14px; color: #ff8080">{{err}}</span></sc-if>
-</sc-if>
-<sc-if value="{{hasApplied}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
-<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; background: rgba(255,45,45,.14); border: 1px solid rgba(255,80,80,.5); font-size: 14px"><strong style="font-weight: 800; letter-spacing: .06em">{{appliedCode}}</strong><span style="color: #e0cfcf">{{appliedLabel}}</span><button type="button" aria-label="Remove promo code" onClick="{{removeCode}}" style="width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+<section aria-label="Order summary" style="margin-top: 26px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{showFriend}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px 14px; border-radius: 18px; border: 1px solid #4a1818; background: linear-gradient(135deg, #2b0c0c, #1a0808)">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<strong style="font-size: 18px; font-weight: 800; line-height: 1.2">Bring a friend and save!</strong>
+<span style="font-size: 14px; color: #d7d7d7">{{friendText}}</span>
+</span>
+<button type="button" onClick="{{friendAction}}" style="flex: none; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid #ff5a5a; background: #d81f1f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 0 18px rgba(255,34,34,.35); font-family: Figtree, Inter, sans-serif">{{friendBtn}}</button>
 </div>
 </sc-if>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<strong style="font-size: 17px; font-weight: 600">Number of tickets</strong>
+<div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 48px; border: 1px solid #4a4a4a; border-radius: 14px; overflow: hidden; background: #1c1c1c">
+<button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
 </div>
 
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid #262626">
-<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px; font-weight: 700">Total</strong><span style="font-size: 13px; color: #bdbdbd">All fees included</span></div>
-<div aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
-<span style="font-size: 32px; font-weight: 800; line-height: 1.1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</span>
-<sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span> vs regular price</span></sc-if>
+<div style="padding-top: 16px; border-top: 1px solid #2a2a2a; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<strong style="font-size: 22px; font-weight: 800">Total</strong>
+<span aria-live="polite" style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-size: 34px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageTotal}}</span>
+<sc-if value="{{hasPageStrike}}" hint-placeholder-val="{{true}}"><span style="font-size: 16px; color: #9a8d8d; text-decoration: line-through; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageStrike}}</span></sc-if>
+</span>
 </div>
+<div style="display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 14px; background: #141414; border: 1px solid #262626">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Included</span>
+<sc-for list="{{pageLines}}" as="p" hint-placeholder-count="3">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #cfcfcf"><span>{{p.label}}</span><span style="white-space: nowrap; color: {{p.color}}; font-family: Figtree, Inter, sans-serif">{{p.amount}}</span></span>
+</sc-for>
+<span style="font-size: 12px; color: #8f8f8f">{{taxNote}}</span>
+</div>
+<sc-if value="{{hasNudge}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{inc}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed #ff4a4a; background: rgba(255,45,45,.08); color: #ffffff; cursor: pointer; text-align: left">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #ff2d2d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{nudgeTitle}}</strong><span style="font-size: 13px; color: #cfbcbc">{{nudgeSub}}</span></span>
+<strong style="flex: none; font-size: 20px; font-weight: 800; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{nextPrice}}</strong>
+</button>
+</sc-if>
 </div>
 
-<button type="button" onClick="{{buy}}" style="width: 100%; height: 58px; margin-top: 18px; border-radius: 14px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 0 28px rgba(255,34,34,.35)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>Buy Tickets</button>
+<button type="button" onClick="{{buy}}" style="height: 58px; border-radius: 16px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 19px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 0 30px rgba(255,34,34,.35)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>Buy Tickets</button>
 </section>
 
 <sc-if value="{{showModal}}" hint-placeholder-val="{{false}}">
 <div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.72); display: flex; align-items: flex-end">
-<div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="width: 100%; max-height: 92%; overflow-y: auto; box-sizing: border-box; background: #121212; border-top: 1px solid #2e2e2e; border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.6); padding: 10px 16px 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="width: 100%; max-height: 92%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border-top: 1px solid #2e2e2e; border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.6); padding: 10px 16px 24px">
 <span aria-hidden="true" style="display: block; width: 40px; height: 4px; border-radius: 4px; background: #3a3a3a; margin: 0 auto 10px"></span>
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
@@ -452,6 +470,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 </sc-if>
 </div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{showPromoLink}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openPromo}}" style="align-self: flex-start; height: 36px; padding: 0; border: 0; background: transparent; color: #ff6a6a; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Have a promo code?</button></sc-if>
+<sc-if value="{{showPromoField}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 8px">
+<input id="promo-code" type="text" aria-label="Promo code" autocomplete="off" spellcheck="false" placeholder="Promo code" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{onCodeKey}}" aria-invalid="{{hasErr}}" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: #0f0f0f; color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">
+<button type="button" onClick="{{applyCode}}" style="flex: none; height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid #ff4040; background: transparent; color: #ff6a6a; font-size: 15px; font-weight: 700; cursor: pointer">Apply</button>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #ff8080">{{err}}</span></sc-if>
+</sc-if>
+<sc-if value="{{hasApplied}}" hint-placeholder-val="{{false}}">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; background: rgba(255,45,45,.14); border: 1px solid rgba(255,80,80,.5); font-size: 14px"><strong style="font-weight: 800; letter-spacing: .06em">{{appliedCode}}</strong><span style="color: #e0cfcf">{{appliedLabel}}</span><button type="button" aria-label="Remove promo code" onClick="{{removeCode}}" style="width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span>
+</sc-if>
+</div>
 <div style="border-radius: 14px; border: 1px solid #2a2a2a; background: #161616; padding: 16px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
@@ -459,9 +490,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </sc-for>
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a">
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total</strong><span style="font-size: 13px; color: #a8a8a8">All fees included</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total to pay</strong><span style="font-size: 13px; color: #a8a8a8">{{totalNote}}</span></span>
 <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
 </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" aria-label="Pay with Apple Pay" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 52px; border-radius: 12px; border: 1px solid #3a3a3a; background: #000000; color: #ffffff; font-size: 17px; font-weight: 700; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-top: -3px"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg>Pay</button>
+<button type="button" aria-label="Pay with Google Pay" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; gap: 8px; height: 52px; border-radius: 12px; border: 0; background: #ffffff; color: #1f1f1f; font-size: 17px; font-weight: 700; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg>Pay</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #8f8f8f"><span aria-hidden="true" style="flex: 1; height: 1px; background: #2a2a2a"></span>or pay by card<span aria-hidden="true" style="flex: 1; height: 1px; background: #2a2a2a"></span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 86px 70px; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; background: #0f0f0f">
+<input type="text" inputmode="numeric" autocomplete="cc-number" aria-label="Card number" placeholder="Card number" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 14px; border: 0; background: transparent; color: #ffffff; font-size: 16px">
+<input type="text" inputmode="numeric" autocomplete="cc-exp" aria-label="Expiry date" placeholder="MM/YY" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 10px; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #ffffff; font-size: 16px">
+<input type="text" inputmode="numeric" autocomplete="cc-csc" aria-label="Security code" placeholder="CVC" style="min-width: 0; height: 50px; box-sizing: border-box; padding: 0 10px; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #ffffff; font-size: 16px">
 </div>
 <button type="button" style="height: 58px; border-radius: 14px; border: 1px solid #ff5a5a; background: #ff2222; color: #ffffff; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 0 24px rgba(255,34,34,.3)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Pay <span style="font-family: Figtree, Inter, sans-serif">{{grand}}</span></button>
 <span style="text-align: center; font-size: 13px; color: #9a9a9a">Secure payment. Tickets arrive by email right after checkout.</span>
@@ -477,7 +518,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 
 </div></template>
 <script type="text/plain" id="js-main">
-const PLANS = { museum: { name: 'Museum Only', regular: 3299 }, complete: { name: 'Complete Experience', regular: 4599 } };
+const CITIES = {
+  'St. Augustine': { regular: 4599, first: 3449, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
+  'Chicago': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
+  'Los Angeles': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
+};
 const CODES = { MUSEUM10: { pct: 10, label: '10% off' }, GHOST5: { off: 500, label: '$5 off' } };
 const PROTECT = 220;
 const BAND = 999;
@@ -489,11 +534,20 @@ const BAND_IMGS = [
 ];
 const STEPS = [['tickets', 'Tickets'], ['bracelet', 'Bracelet'], ['payment', 'Payment']];
 function money(c) { return (c < 0 ? '−' : '') + '$' + (Math.abs(c) / 100).toFixed(2); }
-function ticketLines(plan, n) {
-  if (plan === 'museum') return [{ label: 'Museum Only × ' + n, note: '$32.99 each', amount: 3299 * n }];
-  const l = [{ label: 'Complete Experience · 1st ticket', note: 'Online offer price', amount: 3449 }];
-  if (n >= 2) l.push({ label: 'Complete Experience · 2nd ticket', note: '50% off the offer price', amount: 3449 - Math.ceil(3449 / 2) });
-  if (n >= 3) l.push({ label: 'Complete Experience × ' + (n - 2), note: 'Regular price, $45.99 each', amount: 4599 * (n - 2) });
+function second(P) { return P.first - Math.round(P.first / 2); }
+function unitPrice(P, plan, i) {
+  if (plan === 'museum') return P.museum;
+  if (i === 1) return P.first;
+  if (i === 2) return second(P);
+  if (i === 3) return P.third;
+  return P.next;
+}
+function ticketLines(P, plan, n) {
+  if (plan === 'museum') return [{ label: 'Museum Only × ' + n, amount: P.museum * n }];
+  const l = [{ label: '1st ticket', amount: P.first }];
+  if (n >= 2) l.push({ label: '2nd ticket · 50% off', amount: second(P) });
+  if (n >= 3) l.push({ label: '3rd ticket', amount: P.third });
+  if (n >= 4) l.push({ label: (n === 4 ? '4th ticket' : '4th–' + n + 'th tickets') + (n > 4 ? ' × ' + (n - 3) : ''), amount: P.next * (n - 3) });
   return l;
 }
 class Component extends DCLogic {
@@ -519,68 +573,77 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
+    const P = CITIES[this.props.city] || CITIES['St. Augustine'];
     const n = s.qty;
     const bundle = s.plan === 'complete';
-    const tl = ticketLines(s.plan, n);
+    const tl = ticketLines(P, s.plan, n);
     const sub = tl.reduce((a, x) => a + x.amount, 0);
     const promo = s.applied ? CODES[s.applied] : null;
     const disc = promo ? (promo.pct ? Math.round(sub * promo.pct / 100) : Math.min(promo.off, sub)) : 0;
     const tickets = sub - disc;
-    const save = PLANS[s.plan].regular * n - tickets;
+    const regularEach = bundle ? P.regular : P.museum;
+    const save = regularEach * n - tickets;
     const protectAmt = s.protect ? PROTECT * n : 0;
     const bandAmt = s.bands * BAND;
-    const grand = tickets + protectAmt + bandAmt;
-    const lines = tl.map((x) => ({ label: x.label, note: x.note, amount: money(x.amount), color: '#ffffff', canEdit: false, edit: null }));
-    if (promo) lines.push({ label: 'Promo ' + s.applied, note: promo.label + ' on tickets', amount: money(-disc), color: '#ff9a9a', canEdit: false, edit: null });
-    if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, note: '$2.20 per ticket', amount: money(protectAmt), color: '#ffffff', canEdit: false, edit: null });
-    if (s.bands) lines.push({ label: 'Protection bracelet × ' + s.bands, note: '$9.99 each', amount: money(bandAmt), color: '#ffffff', canEdit: true, edit: () => this.go('bracelet') });
+    const tax = Math.round(tickets * P.tax);
+    const pageTotal = sub + protectAmt;
+    const grand = tickets + protectAmt + bandAmt + tax;
+    const pageLines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
+    if (s.protect) pageLines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
+    const lines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
+    if (promo) lines.push({ label: 'Promo ' + s.applied, amount: money(-disc), color: '#ff9a9a' });
+    if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
+    if (s.bands) lines.push({ label: 'Protection bracelet × ' + s.bands, amount: money(bandAmt), color: '#ffffff' });
+    if (tax) lines.push({ label: P.taxLabel, amount: money(tax), color: '#ffffff' });
+    const nextP = unitPrice(P, s.plan, n + 1);
     const idx = STEPS.findIndex((x) => x[0] === s.step);
-    const progress = STEPS.map((x, i) => ({
-      label: x[1], line: i > 0, lineColor: i <= idx ? '#ff2d2d' : '#333333',
-      mark: i < idx ? '✓' : String(i + 1),
-      ring: i <= idx ? '2px solid #ff2d2d' : '2px solid #3a3a3a',
-      fill: i < idx ? '#ff2d2d' : 'transparent',
-      textColor: i <= idx ? '#ffffff' : '#8a8a8a'
-    }));
     const look = (on) => on
-      ? { border: '#ff2d2d', bg: 'linear-gradient(180deg, #1d0a0a, #150808)', shadow: '0 0 0 1px rgba(255,45,45,.2), 0 0 26px rgba(255,35,35,.32), inset 0 0 30px rgba(255,35,35,.16)', ring: '3px solid #ff2d2d', dot: '#ffffff' }
+      ? { border: '#ff2d2d', bg: 'linear-gradient(180deg, #1d0a0a, #150808)', shadow: '0 0 0 1px rgba(255,45,45,.2), 0 0 22px rgba(255,35,35,.32), inset 0 0 24px rgba(255,35,35,.16)', ring: '3px solid #ff2d2d', dot: '#ffffff' }
       : { border: '#2c2c2c', bg: 'linear-gradient(180deg, #1b1b1b, #111111)', shadow: 'none', ring: '2px solid #8c8c8c', dot: 'transparent' };
     const m = look(s.plan === 'museum');
     const c = look(s.plan === 'complete');
-    const offer = bundle && n >= 2
-      ? { text: 'Get 50% OFF your 2nd ticket.', applied: true, label: '', fn: null }
-      : bundle
-        ? { text: 'Add a 2nd ticket and get it 50% OFF.', applied: false, label: 'Add 2nd ticket', fn: () => this.setState({ qty: 2 }) }
-        : { text: '50% OFF the 2nd ticket comes with Complete Experience.', applied: false, label: 'Switch to Complete', fn: () => this.setState({ plan: 'complete' }) };
+    const friend = !bundle
+      ? { show: true, text: '50% OFF your 2nd ticket comes with Complete Experience.', btn: 'Switch', fn: () => this.setState({ plan: 'complete' }) }
+      : n === 1
+        ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
+        : { show: false, text: '', btn: '', fn: null };
     return {
-      offerText: offer.text, offerApplied: offer.applied, offerHasAction: !!offer.fn, offerActionLabel: offer.label, offerAction: offer.fn,
+      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first),
+      showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
+      pageTotal: money(pageTotal), pageStrike: money(regularEach * n + protectAmt), hasPageStrike: regularEach * n > sub,
+      pageLines: pageLines,
+      taxNote: P.tax ? 'All fees included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' is added at checkout' : 'All fees included · no tax on admission',
+      hasNudge: bundle && n >= 2 && n < 10,
+      nudgeTitle: n === 2 ? 'Add one more for a friend' : 'Add another ticket',
+      nudgeSub: n === 2 ? '3rd ticket price' : 'Every next ticket price',
+      nextPrice: money(nextP),
+      offerText: '', offerApplied: false, offerHasAction: false, offerActionLabel: '', offerAction: null,
       showPromoLink: !promo && !s.promoOpen, showPromoField: !promo && s.promoOpen,
       openPromo: () => this.setState({ promoOpen: true }),
       museumOn: s.plan === 'museum', completeOn: bundle,
       mBorder: m.border, mBg: m.bg, mShadow: m.shadow, mRing: m.ring, mDot: m.dot,
       cBorder: c.border, cBg: c.bg, cShadow: c.shadow, cRing: c.ring, cDot: c.dot,
-      qty: n, planName: PLANS[s.plan].name, bundle: bundle, noBundle: !bundle,
+      qty: n, planName: bundle ? 'Complete Experience' : 'Museum Only', bundle: bundle, noBundle: !bundle,
       ticketsTotal: money(tickets), save: money(save), hasSave: save > 0,
-      code: s.code, err: s.err, hasErr: !!s.err, inputBorder: s.err ? '#ff5a5a' : '#4a2020',
+      code: s.code, err: s.err, hasErr: !!s.err, inputBorder: s.err ? '#ff5a5a' : '#3a3a3a',
       hasApplied: !!promo, noApplied: !promo, appliedCode: s.applied,
       appliedLabel: promo ? promo.label : '', disc: money(-disc),
       decDisabled: n <= 1, incDisabled: n >= 10, decOpacity: n <= 1 ? 0.35 : 1, incOpacity: n >= 10 ? 0.35 : 1,
       heroSrc: BAND_IMGS[s.hero || 0].src, heroAlt: BAND_IMGS[s.hero || 0].alt,
       thumbs: BAND_IMGS.map((b, i) => ({ src: b.src, label: b.label, on: (s.hero || 0) === i, ring: (s.hero || 0) === i ? '#ff2d2d' : '#2a2a2a', fade: (s.hero || 0) === i ? 1 : 0.7, pick: () => this.setState({ hero: i }) })),
       bandWord: s.bandQty === 1 ? 'bracelet' : 'bracelets',
+      showModal: s.step !== 'tickets', isBracelet: s.step === 'bracelet', isPayment: s.step === 'payment',
+      showRunning: s.step === 'bracelet',
       ovAlign: s.step === 'payment' ? 'stretch' : 'center', ovJustify: s.step === 'payment' ? 'flex-end' : 'center', ovPad: s.step === 'payment' ? '0' : '24px',
       dlgW: s.step === 'payment' ? '440px' : '460px', dlgH: s.step === 'payment' ? '100%' : 'auto',
       dlgRadius: s.step === 'payment' ? '0' : '24px', dlgShadow: s.step === 'payment' ? '-30px 0 80px rgba(0,0,0,.6)' : '0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,45,45,.08)',
-      showModal: s.step !== 'tickets', isBracelet: s.step === 'bracelet', isPayment: s.step === 'payment',
-      showRunning: s.step === 'bracelet',
-      protectOn: !!s.protect, insStatus: s.protect ? 'Added' : 'Add',
-      insStatusColor: s.protect ? '#ff6a6a' : '#ffffff',
+      protectOn: !!s.protect,
       insBorder: s.protect ? '#ff2d2d' : '#3a3a3a', insBg: s.protect ? 'rgba(255,45,45,.10)' : '#141414',
       insBoxBorder: s.protect ? '0' : '2px solid #6a6a6a', insBoxBg: s.protect ? '#ff2d2d' : 'transparent',
       toggleProtect: () => this.setState({ protect: !this.state.protect }),
       insInfoOpen: !!s.insInfo, insInfoRing: s.insInfo ? '#ff4a4a' : '#4a4a4a', insInfoBg: s.insInfo ? 'rgba(255,45,45,.15)' : 'transparent',
       toggleInsInfo: () => this.setState({ insInfo: !this.state.insInfo }),
-      stepNum: idx + 1, progress: progress, lines: lines, grand: money(grand),
+      lines: lines, grand: money(grand), totalNote: tax ? 'Taxes included' : 'All fees included',
       protectCost: money(PROTECT * n), bandQty: s.bandQty, bandCost: money(BAND * s.bandQty),
       bandDecDisabled: s.bandQty <= 1, bandDecOpacity: s.bandQty <= 1 ? 0.35 : 1,
       pickMuseum: () => this.setState({ plan: 'museum' }),
@@ -603,7 +666,11 @@ class Component extends DCLogic {
 }
 </script>
 <script type="text/plain" id="js-mobile">
-const PLANS = { museum: { name: 'Museum Only', regular: 3299 }, complete: { name: 'Complete Experience', regular: 4599 } };
+const CITIES = {
+  'St. Augustine': { regular: 4599, first: 3449, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
+  'Chicago': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
+  'Los Angeles': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
+};
 const CODES = { MUSEUM10: { pct: 10, label: '10% off' }, GHOST5: { off: 500, label: '$5 off' } };
 const PROTECT = 220;
 const BAND = 999;
@@ -615,11 +682,20 @@ const BAND_IMGS = [
 ];
 const STEPS = [['tickets', 'Tickets'], ['bracelet', 'Bracelet'], ['payment', 'Payment']];
 function money(c) { return (c < 0 ? '−' : '') + '$' + (Math.abs(c) / 100).toFixed(2); }
-function ticketLines(plan, n) {
-  if (plan === 'museum') return [{ label: 'Museum Only × ' + n, note: '$32.99 each', amount: 3299 * n }];
-  const l = [{ label: 'Complete Experience · 1st ticket', note: 'Online offer price', amount: 3449 }];
-  if (n >= 2) l.push({ label: 'Complete Experience · 2nd ticket', note: '50% off the offer price', amount: 3449 - Math.ceil(3449 / 2) });
-  if (n >= 3) l.push({ label: 'Complete Experience × ' + (n - 2), note: 'Regular price, $45.99 each', amount: 4599 * (n - 2) });
+function second(P) { return P.first - Math.round(P.first / 2); }
+function unitPrice(P, plan, i) {
+  if (plan === 'museum') return P.museum;
+  if (i === 1) return P.first;
+  if (i === 2) return second(P);
+  if (i === 3) return P.third;
+  return P.next;
+}
+function ticketLines(P, plan, n) {
+  if (plan === 'museum') return [{ label: 'Museum Only × ' + n, amount: P.museum * n }];
+  const l = [{ label: '1st ticket', amount: P.first }];
+  if (n >= 2) l.push({ label: '2nd ticket · 50% off', amount: second(P) });
+  if (n >= 3) l.push({ label: '3rd ticket', amount: P.third });
+  if (n >= 4) l.push({ label: (n === 4 ? '4th ticket' : '4th–' + n + 'th tickets') + (n > 4 ? ' × ' + (n - 3) : ''), amount: P.next * (n - 3) });
   return l;
 }
 class Component extends DCLogic {
@@ -645,43 +721,59 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
+    const P = CITIES[this.props.city] || CITIES['St. Augustine'];
     const n = s.qty;
     const bundle = s.plan === 'complete';
-    const tl = ticketLines(s.plan, n);
+    const tl = ticketLines(P, s.plan, n);
     const sub = tl.reduce((a, x) => a + x.amount, 0);
     const promo = s.applied ? CODES[s.applied] : null;
     const disc = promo ? (promo.pct ? Math.round(sub * promo.pct / 100) : Math.min(promo.off, sub)) : 0;
     const tickets = sub - disc;
-    const save = PLANS[s.plan].regular * n - tickets;
+    const regularEach = bundle ? P.regular : P.museum;
+    const save = regularEach * n - tickets;
     const protectAmt = s.protect ? PROTECT * n : 0;
     const bandAmt = s.bands * BAND;
-    const grand = tickets + protectAmt + bandAmt;
-    const lines = tl.map((x) => ({ label: x.label, note: x.note, amount: money(x.amount), color: '#ffffff', canEdit: false, edit: null }));
-    if (promo) lines.push({ label: 'Promo ' + s.applied, note: promo.label + ' on tickets', amount: money(-disc), color: '#ff9a9a', canEdit: false, edit: null });
-    if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, note: '$2.20 per ticket', amount: money(protectAmt), color: '#ffffff', canEdit: false, edit: null });
-    if (s.bands) lines.push({ label: 'Protection bracelet × ' + s.bands, note: '$9.99 each', amount: money(bandAmt), color: '#ffffff', canEdit: true, edit: () => this.go('bracelet') });
+    const tax = Math.round(tickets * P.tax);
+    const pageTotal = sub + protectAmt;
+    const grand = tickets + protectAmt + bandAmt + tax;
+    const pageLines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
+    if (s.protect) pageLines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
+    const lines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
+    if (promo) lines.push({ label: 'Promo ' + s.applied, amount: money(-disc), color: '#ff9a9a' });
+    if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
+    if (s.bands) lines.push({ label: 'Protection bracelet × ' + s.bands, amount: money(bandAmt), color: '#ffffff' });
+    if (tax) lines.push({ label: P.taxLabel, amount: money(tax), color: '#ffffff' });
+    const nextP = unitPrice(P, s.plan, n + 1);
     const idx = STEPS.findIndex((x) => x[0] === s.step);
-    const progress = STEPS.map((x, i) => ({ label: x[1], bar: i <= idx ? '#ff2d2d' : '#333333', textColor: i <= idx ? '#ffffff' : '#8a8a8a' }));
     const look = (on) => on
       ? { border: '#ff2d2d', bg: 'linear-gradient(180deg, #1d0a0a, #150808)', shadow: '0 0 0 1px rgba(255,45,45,.2), 0 0 22px rgba(255,35,35,.32), inset 0 0 24px rgba(255,35,35,.16)', ring: '3px solid #ff2d2d', dot: '#ffffff' }
       : { border: '#2c2c2c', bg: 'linear-gradient(180deg, #1b1b1b, #111111)', shadow: 'none', ring: '2px solid #8c8c8c', dot: 'transparent' };
     const m = look(s.plan === 'museum');
     const c = look(s.plan === 'complete');
-    const offer = bundle && n >= 2
-      ? { text: '50% OFF your 2nd ticket — applied.', applied: true, label: '', fn: null }
-      : bundle
-        ? { text: 'Add a 2nd ticket and get it 50% OFF.', applied: false, label: 'Add 2nd ticket', fn: () => this.setState({ qty: 2 }) }
-        : { text: '50% OFF the 2nd ticket comes with Complete Experience.', applied: false, label: 'Switch to Complete', fn: () => this.setState({ plan: 'complete' }) };
+    const friend = !bundle
+      ? { show: true, text: '50% OFF your 2nd ticket comes with Complete Experience.', btn: 'Switch', fn: () => this.setState({ plan: 'complete' }) }
+      : n === 1
+        ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
+        : { show: false, text: '', btn: '', fn: null };
     return {
-      offerText: offer.text, offerApplied: offer.applied, offerHasAction: !!offer.fn, offerActionLabel: offer.label, offerAction: offer.fn,
+      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first),
+      showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
+      pageTotal: money(pageTotal), pageStrike: money(regularEach * n + protectAmt), hasPageStrike: regularEach * n > sub,
+      pageLines: pageLines,
+      taxNote: P.tax ? 'All fees included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' is added at checkout' : 'All fees included · no tax on admission',
+      hasNudge: bundle && n >= 2 && n < 10,
+      nudgeTitle: n === 2 ? 'Add one more for a friend' : 'Add another ticket',
+      nudgeSub: n === 2 ? '3rd ticket price' : 'Every next ticket price',
+      nextPrice: money(nextP),
+      offerText: '', offerApplied: false, offerHasAction: false, offerActionLabel: '', offerAction: null,
       showPromoLink: !promo && !s.promoOpen, showPromoField: !promo && s.promoOpen,
       openPromo: () => this.setState({ promoOpen: true }),
       museumOn: s.plan === 'museum', completeOn: bundle,
       mBorder: m.border, mBg: m.bg, mShadow: m.shadow, mRing: m.ring, mDot: m.dot,
       cBorder: c.border, cBg: c.bg, cShadow: c.shadow, cRing: c.ring, cDot: c.dot,
-      qty: n, planName: PLANS[s.plan].name, bundle: bundle, noBundle: !bundle,
+      qty: n, planName: bundle ? 'Complete Experience' : 'Museum Only', bundle: bundle, noBundle: !bundle,
       ticketsTotal: money(tickets), save: money(save), hasSave: save > 0,
-      code: s.code, err: s.err, hasErr: !!s.err, inputBorder: s.err ? '#ff5a5a' : '#4a2020',
+      code: s.code, err: s.err, hasErr: !!s.err, inputBorder: s.err ? '#ff5a5a' : '#3a3a3a',
       hasApplied: !!promo, noApplied: !promo, appliedCode: s.applied,
       appliedLabel: promo ? promo.label : '', disc: money(-disc),
       decDisabled: n <= 1, incDisabled: n >= 10, decOpacity: n <= 1 ? 0.35 : 1, incOpacity: n >= 10 ? 0.35 : 1,
@@ -690,14 +782,16 @@ class Component extends DCLogic {
       bandWord: s.bandQty === 1 ? 'bracelet' : 'bracelets',
       showModal: s.step !== 'tickets', isBracelet: s.step === 'bracelet', isPayment: s.step === 'payment',
       showRunning: s.step === 'bracelet',
-      protectOn: !!s.protect, insStatus: s.protect ? 'Added' : 'Add',
-      insStatusColor: s.protect ? '#ff6a6a' : '#ffffff',
+      ovAlign: s.step === 'payment' ? 'stretch' : 'center', ovJustify: s.step === 'payment' ? 'flex-end' : 'center', ovPad: s.step === 'payment' ? '0' : '24px',
+      dlgW: s.step === 'payment' ? '440px' : '460px', dlgH: s.step === 'payment' ? '100%' : 'auto',
+      dlgRadius: s.step === 'payment' ? '0' : '24px', dlgShadow: s.step === 'payment' ? '-30px 0 80px rgba(0,0,0,.6)' : '0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,45,45,.08)',
+      protectOn: !!s.protect,
       insBorder: s.protect ? '#ff2d2d' : '#3a3a3a', insBg: s.protect ? 'rgba(255,45,45,.10)' : '#141414',
       insBoxBorder: s.protect ? '0' : '2px solid #6a6a6a', insBoxBg: s.protect ? '#ff2d2d' : 'transparent',
       toggleProtect: () => this.setState({ protect: !this.state.protect }),
       insInfoOpen: !!s.insInfo, insInfoRing: s.insInfo ? '#ff4a4a' : '#4a4a4a', insInfoBg: s.insInfo ? 'rgba(255,45,45,.15)' : 'transparent',
       toggleInsInfo: () => this.setState({ insInfo: !this.state.insInfo }),
-      stepNum: idx + 1, progress: progress, lines: lines, grand: money(grand),
+      lines: lines, grand: money(grand), totalNote: tax ? 'Taxes included' : 'All fees included',
       protectCost: money(PROTECT * n), bandQty: s.bandQty, bandCost: money(BAND * s.bandQty),
       bandDecDisabled: s.bandQty <= 1, bandDecOpacity: s.bandQty <= 1 ? 0.35 : 1,
       pickMuseum: () => this.setState({ plan: 'museum' }),
