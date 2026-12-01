@@ -126,7 +126,9 @@ button[data-wave=b]::after{animation:mtm-wave-b .75s cubic-bezier(.22,1,.36,1)}
 </div>
 </div>
 <section aria-label="Order summary" style="flex: 1 1 380px; max-width: 460px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 22px; border: 1px solid #2a2a2a; background: #121212">
-<sc-if value="{{showFriend}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="{{friendHidden}}" style="display: grid; grid-template-rows: {{friendRows}}; opacity: {{friendOp}}; margin-bottom: {{friendMb}}; visibility: {{friendVis}}; transition: grid-template-rows .5s cubic-bezier(.32,.72,0,1), margin-bottom .5s cubic-bezier(.32,.72,0,1), opacity .35s ease, visibility 0s linear {{friendVisDelay}}">
+<div style="min-height: 0; overflow: hidden">
+<div style="transform: {{friendTy}}; transition: transform .5s cubic-bezier(.32,.72,0,1)">
 <div style="display: flex; align-items: center; gap: 14px; padding: 18px 18px; border-radius: 18px; border: 1px solid #4a1818; background: linear-gradient(135deg, #2b0c0c, #1a0808)">
 <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
@@ -135,7 +137,9 @@ button[data-wave=b]::after{animation:mtm-wave-b .75s cubic-bezier(.22,1,.36,1)}
 </span>
 <button type="button" onClick="{{friendAction}}" style="flex: none; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid #ff5a5a; background: #d81f1f; color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 0 18px rgba(255,34,34,.35); font-family: Figtree, Inter, sans-serif">{{friendBtn}}</button>
 </div>
-</sc-if>
+</div>
+</div>
+</div>
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <strong style="font-size: 18px; font-weight: 600">Number of tickets</strong>
@@ -366,7 +370,9 @@ button[data-wave=b]::after{animation:mtm-wave-b .75s cubic-bezier(.22,1,.36,1)}
 </div>
 
 <section aria-label="Order summary" style="margin-top: 26px; display: flex; flex-direction: column; gap: 16px">
-<sc-if value="{{showFriend}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="{{friendHidden}}" style="display: grid; grid-template-rows: {{friendRows}}; opacity: {{friendOp}}; margin-bottom: {{friendMb}}; visibility: {{friendVis}}; transition: grid-template-rows .5s cubic-bezier(.32,.72,0,1), margin-bottom .5s cubic-bezier(.32,.72,0,1), opacity .35s ease, visibility 0s linear {{friendVisDelay}}">
+<div style="min-height: 0; overflow: hidden">
+<div style="transform: {{friendTy}}; transition: transform .5s cubic-bezier(.32,.72,0,1)">
 <div style="display: flex; align-items: center; gap: 14px; padding: 16px 14px; border-radius: 18px; border: 1px solid #4a1818; background: linear-gradient(135deg, #2b0c0c, #1a0808)">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff4a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: rotate(-35deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
@@ -375,7 +381,9 @@ button[data-wave=b]::after{animation:mtm-wave-b .75s cubic-bezier(.22,1,.36,1)}
 </span>
 <button type="button" onClick="{{friendAction}}" style="flex: none; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid #ff5a5a; background: #d81f1f; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 0 18px rgba(255,34,34,.35); font-family: Figtree, Inter, sans-serif">{{friendBtn}}</button>
 </div>
-</sc-if>
+</div>
+</div>
+</div>
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <strong style="font-size: 17px; font-weight: 600">Number of tickets</strong>
@@ -648,9 +656,12 @@ class Component extends DCLogic {
       : n === 1
         ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
         : { show: false, text: '', btn: '', fn: null };
+    if (friend.show) this._lastFriend = friend;
+    const fv = friend.show ? friend : (this._lastFriend || friend);
     return {
       museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first), pairEach: money(Math.round((P.first + second(P)) / 2)),
-      showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
+      showFriend: friend.show, friendText: fv.text, friendBtn: fv.btn, friendAction: fv.fn,
+      friendHidden: friend.show ? 'false' : 'true', friendRows: friend.show ? '1fr' : '0fr', friendOp: friend.show ? '1' : '0', friendMb: friend.show ? '0px' : '-18px', friendVis: friend.show ? 'visible' : 'hidden', friendVisDelay: friend.show ? '0s' : '.5s', friendTy: friend.show ? 'none' : 'translateY(-10px)',
       pageTotal: money(pageTotal), pageStrike: money(regularEach * n), hasPageStrike: regularEach * n > sub,
       pageLines: pageLines,
       taxNote: P.tax ? 'Processing fee included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' added at checkout' : 'Processing fee included',
@@ -829,9 +840,12 @@ class Component extends DCLogic {
       : n === 1
         ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
         : { show: false, text: '', btn: '', fn: null };
+    if (friend.show) this._lastFriend = friend;
+    const fv = friend.show ? friend : (this._lastFriend || friend);
     return {
       museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first), pairEach: money(Math.round((P.first + second(P)) / 2)),
-      showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
+      showFriend: friend.show, friendText: fv.text, friendBtn: fv.btn, friendAction: fv.fn,
+      friendHidden: friend.show ? 'false' : 'true', friendRows: friend.show ? '1fr' : '0fr', friendOp: friend.show ? '1' : '0', friendMb: friend.show ? '0px' : '-16px', friendVis: friend.show ? 'visible' : 'hidden', friendVisDelay: friend.show ? '0s' : '.5s', friendTy: friend.show ? 'none' : 'translateY(-10px)',
       pageTotal: money(pageTotal), pageStrike: money(regularEach * n), hasPageStrike: regularEach * n > sub,
       pageLines: pageLines,
       taxNote: P.tax ? 'Processing fee included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' added at checkout' : 'Processing fee included',
@@ -939,7 +953,7 @@ class Component extends DCLogic {
       if (name.startsWith('hint-')) continue;
       const ex = EXACT.exec(val);
       if (/^on[a-z]+$/.test(name)) {
-        if (ex) { const fn = look(ex[1], scope); if (typeof fn === 'function') { let ev = name.slice(2); if (ev === 'change') ev = 'input'; (el.__h || (el.__h = {}))[ev] = fn; el.addEventListener(ev, (e) => el.__h[ev] && el.__h[ev](e)); } }
+        if (ex) { const fn = look(ex[1], scope); if (typeof fn === 'function') { let ev = name.slice(2); if (ev === 'change') ev = 'input'; (el.__h || (el.__h = {}))[ev] = fn; reg(el, ev); } }
         continue;
       }
       if (ex) {
@@ -954,6 +968,7 @@ class Component extends DCLogic {
     for (const c of n.childNodes) walk(c, scope, el.childNodes ? { push: (x) => el.appendChild(x) } : out);
     out.push(el);
   }
+  function reg(el, ev) { const r = el.__reg || (el.__reg = {}); if (r[ev]) return; r[ev] = 1; el.addEventListener(ev, (e) => el.__h && el.__h[ev] && el.__h[ev](e)); }
   function morph(a, b) {
     if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
     const keep = a.style ? ['--wx', '--wy', '--wd'].map((k) => [k, a.style.getPropertyValue(k)]) : [];
@@ -961,7 +976,7 @@ class Component extends DCLogic {
     for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
     keep.forEach(([k, v]) => { if (v) a.style.setProperty(k, v); });
     if (a.tagName === 'INPUT') { const v = b.getAttribute('value') || ''; if (a.value !== v) a.value = v; }
-    a.__h = b.__h;
+    a.__h = b.__h; if (b.__h) Object.keys(b.__h).forEach((ev) => reg(a, ev));
     kids(a, b);
   }
   function kids(a, b) {
