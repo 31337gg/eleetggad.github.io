@@ -25,6 +25,30 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
   #view-mobile{padding:0;background:#0a0a0a}
   .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
 }
+
+
+button,input,output{font-family:inherit}
+:root{--mtm-spring:cubic-bezier(.32,.72,0,1)}
+@keyframes mtm-fade{from{opacity:0}to{opacity:1}}
+@keyframes mtm-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes mtm-pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mtm-pop-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes mtm-panel{from{transform:translateX(100%)}to{transform:none}}
+@keyframes mtm-panel-out{from{transform:none}to{transform:translateX(100%)}}
+@keyframes mtm-sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes mtm-sheet-out{from{transform:none}to{transform:translateY(100%)}}
+.mtm-ov-in{animation:mtm-fade .3s ease-out both}.mtm-ov-out{animation:mtm-fade-out .26s ease-in both}
+.mtm-pop-in{animation:mtm-pop .5s var(--mtm-spring) both}.mtm-pop-out{animation:mtm-pop-out .24s ease-in both}
+.mtm-panel-in{animation:mtm-panel .55s var(--mtm-spring) both}.mtm-panel-out{animation:mtm-panel-out .26s cubic-bezier(.4,0,1,1) both}
+.mtm-sheet-in{animation:mtm-sheet .55s var(--mtm-spring) both}.mtm-sheet-out{animation:mtm-sheet-out .26s cubic-bezier(.4,0,1,1) both}
+button{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button::after{content:"";position:absolute;left:var(--wx,50%);top:var(--wy,50%);width:var(--wd,0);height:var(--wd,0);margin:calc(var(--wd,0px) / -2) 0 0 calc(var(--wd,0px) / -2);border-radius:50%;background:currentColor;opacity:0;transform:scale(0);pointer-events:none}
+button[data-wave=a]::after{animation:mtm-wave-a .75s cubic-bezier(.22,1,.36,1)}
+button[data-wave=b]::after{animation:mtm-wave-b .75s cubic-bezier(.22,1,.36,1)}
+@keyframes mtm-wave-a{0%{opacity:.22;transform:scale(0)}45%{opacity:.15}100%{opacity:0;transform:scale(1)}}
+@keyframes mtm-wave-b{0%{opacity:.22;transform:scale(0)}45%{opacity:.15}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -34,7 +58,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
 <button type="button" id="btn-mobile" aria-pressed="false">Mobile</button>
 </nav>
-<template id="tpl-main"><div style="min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 56px 24px 72px">
+<template id="tpl-main"><div onPointerDown="{{wave}}" style="min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 56px 24px 72px">
 <div style="max-width: 1240px; margin: 0 auto">
 
 <header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
@@ -46,7 +70,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 72px; margin: 40px 0 52px">
 <div style="display: flex; align-items: center; gap: 16px">
 <span style="flex: none; width: 56px; height: 56px; border-radius: 14px; background: #2a0c0c; border: 1px solid #4a1616; display: flex; align-items: center; justify-content: center; color: #ff4444"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px; font-weight: 700">All fees included</strong><span style="font-size: 15px; color: #bdbdbd">No hidden charges</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px; font-weight: 700">Processing fee included</strong><span style="font-size: 15px; color: #bdbdbd">Tax at checkout</span></span>
 </div>
 <div style="display: flex; align-items: center; gap: 16px">
 <span style="flex: none; width: 56px; height: 56px; border-radius: 14px; background: #2a0c0c; border: 1px solid #4a1616; display: flex; align-items: center; justify-content: center; color: #ff4444"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
@@ -61,7 +85,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div style="flex: 1 1 560px; min-width: 0">
 <div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-direction: column; gap: 30px">
-<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 26px 24px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 26px 24px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s, transform .35s cubic-bezier(.32,.72,0,1)">
 <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px">
 <span style="font-family: 'Goblin One', Figtree, serif; font-size: 24px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Museum Only</span>
@@ -78,7 +102,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="position: relative">
 <span style="position: absolute; z-index: 2; top: -13px; left: 20px; padding: 6px 14px; border-radius: 999px; background: #ff2d2d; color: #ffffff; font-size: 13px; font-weight: 800; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(255,45,45,.45)">BEST VALUE</span>
 <span style="position: absolute; z-index: 2; top: -20px; right: 18px; display: flex; flex-direction: column; align-items: center; padding: 7px 13px 6px; border-radius: 12px; background: #ffffff; color: #d10f14; transform: rotate(4deg); box-shadow: 0 8px 24px rgba(255,40,40,.5), 0 0 0 2px #ff2d2d"><span style="font-size: 22px; font-weight: 900; line-height: 1; font-family: Figtree, Inter, sans-serif">50% OFF</span><span style="font-size: 11px; font-weight: 800; letter-spacing: .08em; margin-top: 3px">2ND TICKET</span></span>
-<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 52px 24px 26px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; color: #ffffff; cursor: pointer; padding: 52px 24px 26px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s, transform .35s cubic-bezier(.32,.72,0,1)">
 <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <span style="font-family: 'Goblin One', Figtree, serif; font-size: 24px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Complete Experience</span>
@@ -86,10 +110,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </span>
 <span aria-hidden="true" style="width: 1px; align-self: stretch; background: rgba(255,90,90,.3)"></span>
 <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
-<span style="font-size: 12px; color: #b3a6a6; text-transform: uppercase; letter-spacing: .06em">Regular</span>
-<span style="font-size: 22px; font-weight: 700; color: #b3a6a6; text-decoration: line-through; text-decoration-thickness: 2px; line-height: 1.1; font-family: Figtree, Inter, sans-serif">{{regularPrice}}</span>
 <span style="font-size: 40px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{firstPrice}}</span>
 <span style="font-size: 13px; color: #e6d6d6">per person</span>
+<span style="margin-top: 8px; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px; border-radius: 10px; background: #ff2d2d; color: #ffffff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(255,45,45,.4); font-family: Figtree, Inter, sans-serif"><strong style="font-size: 19px; font-weight: 800">{{pairEach}}</strong>each for 2</span>
 </span>
 </button>
 </div>
@@ -118,7 +141,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <strong style="font-size: 18px; font-weight: 600">Number of tickets</strong>
 <div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 48px; border: 1px solid #4a4a4a; border-radius: 14px; overflow: hidden; background: #1c1c1c">
 <button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{qtyOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{qty}}</span></output>
 <button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -127,12 +150,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
 <strong style="font-size: 24px; font-weight: 800">Total</strong>
 <span aria-live="polite" style="display: flex; align-items: baseline; gap: 10px">
-<span style="font-size: 40px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageTotal}}</span>
+<span style="font-size: 40px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{totalOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{pageTotal}}</span></span>
 <sc-if value="{{hasPageStrike}}" hint-placeholder-val="{{true}}"><span style="font-size: 18px; color: #9a8d8d; text-decoration: line-through; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageStrike}}</span></sc-if>
 </span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 14px; background: #141414; border: 1px solid #262626">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Included</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Price breakdown</span>
 <sc-for list="{{pageLines}}" as="p" hint-placeholder-count="3">
 <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #cfcfcf"><span>{{p.label}}</span><span style="white-space: nowrap; color: {{p.color}}; font-family: Figtree, Inter, sans-serif">{{p.amount}}</span></span>
 </sc-for>
@@ -154,8 +177,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 
 <sc-if value="{{showModal}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); backdrop-filter: blur(3px); display: flex; align-items: {{ovAlign}}; justify-content: {{ovJustify}}; padding: {{ovPad}}; box-sizing: border-box">
-<div role="dialog" aria-modal="true" aria-labelledby="flow-title" style="width: {{dlgW}}; max-width: 100%; height: {{dlgH}}; max-height: 100%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border: 1px solid #2e2e2e; border-radius: {{dlgRadius}}; box-shadow: {{dlgShadow}}; padding: 20px 24px 28px">
+<div class="mtm-ov-{{ovAnim}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); backdrop-filter: blur(3px); display: flex; align-items: {{ovAlign}}; justify-content: {{ovJustify}}; padding: {{ovPad}}; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="flow-title" class="{{dlgAnim}}" style="width: {{dlgW}}; max-width: 100%; height: {{dlgH}}; max-height: 100%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border: 1px solid #2e2e2e; border-radius: {{dlgRadius}}; box-shadow: {{dlgShadow}}; padding: 20px 24px 28px">
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <button type="button" onClick="{{back}}" style="height: 40px; padding: 0 12px 0 6px; border-radius: 10px; border: 0; background: transparent; color: #cfcfcf; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Back</button>
@@ -187,7 +210,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Quantity</strong><span style="font-size: 13px; color: #a8a8a8">One per guest is popular</span></span>
 <div role="group" aria-label="Number of bracelets" style="display: flex; align-items: stretch; height: 46px; border: 1px solid #4a4a4a; border-radius: 12px; overflow: hidden">
 <button type="button" aria-label="Remove a bracelet" disabled="{{bandDecDisabled}}" onClick="{{bandDec}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{bandDecOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{bandQty}}</output>
+<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{bandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{bandQty}}</span></output>
 <button type="button" aria-label="Add a bracelet" onClick="{{bandInc}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -203,7 +226,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Tickets</strong><span style="font-size: 13px; color: #a8a8a8">{{planName}}</span></span>
 <div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 46px; border: 1px solid #4a4a4a; border-radius: 12px; overflow: hidden">
 <button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{qtyOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{qty}}</span></output>
 <button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -252,7 +275,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total to pay</strong><span style="font-size: 13px; color: #a8a8a8">{{totalNote}}</span></span>
-<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{grandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{grand}}</span></strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -271,14 +294,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </sc-if>
 
 <sc-if value="{{showRunning}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #262626; font-size: 14px; color: #a8a8a8"><span>{{qty}} × {{planName}}</span><span>Total <strong style="color: #ffffff; margin-left: 4px; font-family: Figtree, Inter, sans-serif">{{grand}}</strong></span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #262626; font-size: 14px; color: #a8a8a8"><span>{{qty}} × {{planName}}</span><span>Total <strong style="color: #ffffff; margin-left: 4px; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{grandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{grand}}</span></strong></span></div>
 </sc-if>
 
 </div>
 </div>
 </sc-if>
 </div></template>
-<template id="tpl-mobile"><div style="width: 390px; min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 36px 16px 32px">
+<template id="tpl-mobile"><div onPointerDown="{{wave}}" style="width: 390px; min-height: 100vh; box-sizing: border-box; background: #0a0a0a; color: #ffffff; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; padding: 36px 16px 32px">
 
 <header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: .38em; color: #ff3030; padding-left: .38em">TICKETS</span>
@@ -289,7 +312,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 26px 0 34px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <span style="width: 46px; height: 46px; border-radius: 12px; background: #2a0c0c; border: 1px solid #4a1616; display: flex; align-items: center; justify-content: center; color: #ff4444"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-20deg)"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 11v2M13 17v2"></path></svg></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700; line-height: 1.2">All fees included</strong><span style="font-size: 13px; color: #bdbdbd">No hidden charges</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700; line-height: 1.2">Processing fee included</strong><span style="font-size: 13px; color: #bdbdbd">Tax at checkout</span></span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <span style="width: 46px; height: 46px; border-radius: 12px; background: #2a0c0c; border: 1px solid #4a1616; display: flex; align-items: center; justify-content: center; color: #ff4444"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
@@ -302,7 +325,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 
 <div role="radiogroup" aria-label="Ticket type" style="display: flex; flex-direction: column; gap: 26px">
-<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 18px 14px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<button type="button" role="radio" aria-checked="{{museumOn}}" onClick="{{pickMuseum}}" style="display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 18px 14px; border-radius: 20px; border: 1.5px solid {{mBorder}}; background: {{mBg}}; box-shadow: {{mShadow}}; transition: border-color .2s, box-shadow .25s, background .25s, transform .35s cubic-bezier(.32,.72,0,1)">
 <span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{mRing}}; background: {{mDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{museumOn}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px">
 <span style="font-family: 'Goblin One', Figtree, serif; font-size: 17px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Museum Only</span>
@@ -319,7 +342,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="position: relative">
 <span style="position: absolute; z-index: 2; top: -13px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #ff2d2d; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(255,45,45,.45)">BEST VALUE</span>
 <span style="position: absolute; z-index: 2; top: -20px; right: 12px; display: flex; flex-direction: column; align-items: center; padding: 7px 13px 6px; border-radius: 12px; background: #ffffff; color: #d10f14; transform: rotate(4deg); box-shadow: 0 8px 24px rgba(255,40,40,.5), 0 0 0 2px #ff2d2d"><span style="font-size: 19px; font-weight: 900; line-height: 1; font-family: Figtree, Inter, sans-serif">50% OFF</span><span style="font-size: 10px; font-weight: 800; letter-spacing: .08em; margin-top: 3px">2ND TICKET</span></span>
-<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 30px 14px 18px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s">
+<button type="button" role="radio" aria-checked="{{completeOn}}" onClick="{{pickComplete}}" style="width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; color: #ffffff; cursor: pointer; padding: 30px 14px 18px; border-radius: 20px; border: 1.5px solid {{cBorder}}; background: {{cBg}}; box-shadow: {{cShadow}}; transition: border-color .2s, box-shadow .25s, background .25s, transform .35s cubic-bezier(.32,.72,0,1)">
 <span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{cRing}}; background: {{cDot}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{completeOn}}" hint-placeholder-val="{{true}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span></sc-if></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <span style="font-family: 'Goblin One', Figtree, serif; font-size: 17px; font-weight: 400; line-height: 1.15; text-transform: uppercase">Complete Experience</span>
@@ -327,10 +350,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </span>
 <span aria-hidden="true" style="width: 1px; align-self: stretch; background: rgba(255,90,90,.3)"></span>
 <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
-<span style="font-size: 11px; color: #b3a6a6; text-transform: uppercase; letter-spacing: .06em">Regular</span>
-<span style="font-size: 19px; font-weight: 700; color: #b3a6a6; text-decoration: line-through; text-decoration-thickness: 2px; line-height: 1.1; font-family: Figtree, Inter, sans-serif">{{regularPrice}}</span>
 <span style="font-size: 30px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{firstPrice}}</span>
 <span style="font-size: 12px; color: #e6d6d6">per person</span>
+<span style="margin-top: 8px; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px; border-radius: 10px; background: #ff2d2d; color: #ffffff; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(255,45,45,.4); font-family: Figtree, Inter, sans-serif"><strong style="font-size: 17px; font-weight: 800">{{pairEach}}</strong>each for 2</span>
 </span>
 </button>
 </div>
@@ -359,7 +381,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <strong style="font-size: 17px; font-weight: 600">Number of tickets</strong>
 <div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 48px; border: 1px solid #4a4a4a; border-radius: 14px; overflow: hidden; background: #1c1c1c">
 <button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<output aria-live="polite" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 21px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{qtyOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{qty}}</span></output>
 <button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 52px; border: 0; background: #262626; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -368,12 +390,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
 <strong style="font-size: 22px; font-weight: 800">Total</strong>
 <span aria-live="polite" style="display: flex; align-items: baseline; gap: 10px">
-<span style="font-size: 34px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageTotal}}</span>
+<span style="font-size: 34px; font-weight: 800; line-height: 1; white-space: nowrap; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{totalOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{pageTotal}}</span></span>
 <sc-if value="{{hasPageStrike}}" hint-placeholder-val="{{true}}"><span style="font-size: 16px; color: #9a8d8d; text-decoration: line-through; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{pageStrike}}</span></sc-if>
 </span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 14px; background: #141414; border: 1px solid #262626">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Included</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #8f8f8f; text-transform: uppercase">Price breakdown</span>
 <sc-for list="{{pageLines}}" as="p" hint-placeholder-count="3">
 <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #cfcfcf"><span>{{p.label}}</span><span style="white-space: nowrap; color: {{p.color}}; font-family: Figtree, Inter, sans-serif">{{p.amount}}</span></span>
 </sc-for>
@@ -392,8 +414,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </section>
 
 <sc-if value="{{showModal}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.72); display: flex; align-items: flex-end">
-<div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="width: 100%; max-height: 92%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border-top: 1px solid #2e2e2e; border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.6); padding: 10px 16px 24px">
+<div class="mtm-ov-{{ovAnim}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.72); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="{{dlgAnim}}" style="width: 100%; max-height: 92%; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; background: #121212; border-top: 1px solid #2e2e2e; border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.6); padding: 10px 16px 24px">
 <span aria-hidden="true" style="display: block; width: 40px; height: 4px; border-radius: 4px; background: #3a3a3a; margin: 0 auto 10px"></span>
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
@@ -426,7 +448,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Quantity</strong><span style="font-size: 13px; color: #a8a8a8">One per guest is popular</span></span>
 <div role="group" aria-label="Number of bracelets" style="display: flex; align-items: stretch; height: 46px; border: 1px solid #4a4a4a; border-radius: 12px; overflow: hidden">
 <button type="button" aria-label="Remove a bracelet" disabled="{{bandDecDisabled}}" onClick="{{bandDec}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{bandDecOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{bandQty}}</output>
+<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{bandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{bandQty}}</span></output>
 <button type="button" aria-label="Add a bracelet" onClick="{{bandInc}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -442,7 +464,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Tickets</strong><span style="font-size: 13px; color: #a8a8a8">{{planName}}</span></span>
 <div role="group" aria-label="Number of tickets" style="display: flex; align-items: stretch; height: 46px; border: 1px solid #4a4a4a; border-radius: 12px; overflow: hidden">
 <button type="button" aria-label="Remove a ticket" disabled="{{decDisabled}}" onClick="{{dec}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{decOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
-<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif">{{qty}}</output>
+<output aria-live="polite" style="width: 48px; display: flex; align-items: center; justify-content: center; background: #050505; font-size: 19px; font-weight: 700; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{qtyOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{qty}}</span></output>
 <button type="button" aria-label="Add a ticket" disabled="{{incDisabled}}" onClick="{{inc}}" style="width: 46px; border: 0; background: #1f1f1f; color: #ffffff; cursor: pointer; opacity: {{incOpacity}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
 </div>
 </div>
@@ -491,7 +513,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Total to pay</strong><span style="font-size: 13px; color: #a8a8a8">{{totalNote}}</span></span>
-<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif">{{grand}}</strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><strong style="font-size: 28px; font-weight: 800; line-height: 1.05; white-space: nowrap; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{grandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{grand}}</span></strong><sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #ff9a9a; white-space: nowrap">You save <span style="font-family: Figtree, Inter, sans-serif">{{save}}</span></span></sc-if></span>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -510,7 +532,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </sc-if>
 
 <sc-if value="{{showRunning}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #262626; font-size: 14px; color: #a8a8a8"><span>{{qty}} × {{planName}}</span><span>Total <strong style="color: #ffffff; margin-left: 4px; font-family: Figtree, Inter, sans-serif">{{grand}}</strong></span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #262626; font-size: 14px; color: #a8a8a8"><span>{{qty}} × {{planName}}</span><span>Total <strong style="color: #ffffff; margin-left: 4px; font-family: Figtree, Inter, sans-serif"><span aria-hidden="true" style="display: inline-flex; flex-direction: row-reverse; height: 1.1em; line-height: 1.1em; overflow: hidden; font-variant-numeric: tabular-nums; user-select: none"><sc-for list="{{grandOdo}}" as="d" hint-placeholder-count="1"><sc-if value="{{d.num}}" hint-placeholder-val="{{true}}"><span style="display: block; height: 1.1em; overflow: hidden"><span style="display: flex; flex-direction: column; transform: translateY({{d.y}}); transition: transform .65s cubic-bezier(.32,.72,0,1) {{d.delay}}"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></sc-if><sc-if value="{{d.sym}}" hint-placeholder-val="{{false}}"><span>{{d.ch}}</span></sc-if></sc-for></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{grand}}</span></strong></span></div>
 </sc-if>
 </div>
 </div>
@@ -519,9 +541,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;
 </div></template>
 <script type="text/plain" id="js-main">
 const CITIES = {
-  'St. Augustine': { regular: 4599, first: 3449, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
-  'Chicago': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
-  'Los Angeles': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
+  'St. Augustine': { regular: 4599, first: 4599, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
+  'Chicago': { regular: 4849, first: 4849, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
+  'Los Angeles': { regular: 4849, first: 4849, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
 };
 const CODES = { MUSEUM10: { pct: 10, label: '10% off' }, GHOST5: { off: 500, label: '$5 off' } };
 const PROTECT = 220;
@@ -533,6 +555,13 @@ const BAND_IMGS = [
   { src: '/_blob/7887d5a4a6ec76b85f551f450718a19a', label: 'Bracelet on stone', alt: 'Protection bracelet on dark stone' }
 ];
 const STEPS = [['tickets', 'Tickets'], ['bracelet', 'Bracelet'], ['payment', 'Payment']];
+function odo(str) {
+  const chars = String(str).split('').reverse();
+  return chars.map((ch, i) => {
+    const num = ch >= '0' && ch <= '9';
+    return { num: num, sym: !num, ch: ch, y: num ? '-' + (9 - +ch) * 10 + '%' : '0', delay: (i * 0.03).toFixed(2) + 's' };
+  });
+}
 function money(c) { return (c < 0 ? '−' : '') + '$' + (Math.abs(c) / 100).toFixed(2); }
 function second(P) { return P.first - Math.round(P.first / 2); }
 function unitPrice(P, plan, i) {
@@ -566,6 +595,19 @@ class Component extends DCLogic {
     if (!CODES[c]) { this.setState({ err: 'This code isn’t valid' }); return; }
     this.setState({ applied: c, code: '', err: '' });
   }
+  tk(key, val) {
+    const m = this._tk || (this._tk = {});
+    const f = m[key] || (m[key] = { v: val, c: 0 });
+    if (f.v !== val) { f.v = val; f.c++; }
+    return f.c % 2 ? 'a' : 'b';
+  }
+  dismiss() {
+    if (this.state.closing) return;
+    this.setState({ closing: true });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => { this.setState({ closing: false }); this.go('tickets'); }, 260);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
   go(step) {
     const s = this.state;
     if (step === 'bracelet') this.setState({ step: step, bandQty: s.bands || s.qty });
@@ -586,10 +628,9 @@ class Component extends DCLogic {
     const protectAmt = s.protect ? PROTECT * n : 0;
     const bandAmt = s.bands * BAND;
     const tax = Math.round(tickets * P.tax);
-    const pageTotal = sub + protectAmt;
+    const pageTotal = sub;
     const grand = tickets + protectAmt + bandAmt + tax;
     const pageLines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
-    if (s.protect) pageLines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
     const lines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
     if (promo) lines.push({ label: 'Promo ' + s.applied, amount: money(-disc), color: '#ff9a9a' });
     if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
@@ -608,11 +649,11 @@ class Component extends DCLogic {
         ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
         : { show: false, text: '', btn: '', fn: null };
     return {
-      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first),
+      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first), pairEach: money(Math.round((P.first + second(P)) / 2)),
       showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
-      pageTotal: money(pageTotal), pageStrike: money(regularEach * n + protectAmt), hasPageStrike: regularEach * n > sub,
+      pageTotal: money(pageTotal), pageStrike: money(regularEach * n), hasPageStrike: regularEach * n > sub,
       pageLines: pageLines,
-      taxNote: P.tax ? 'All fees included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' is added at checkout' : 'All fees included · no tax on admission',
+      taxNote: P.tax ? 'Processing fee included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' added at checkout' : 'Processing fee included',
       hasNudge: bundle && n >= 2 && n < 10,
       nudgeTitle: n === 2 ? 'Add one more for a friend' : 'Add another ticket',
       nudgeSub: n === 2 ? '3rd ticket price' : 'Every next ticket price',
@@ -634,6 +675,8 @@ class Component extends DCLogic {
       bandWord: s.bandQty === 1 ? 'bracelet' : 'bracelets',
       showModal: s.step !== 'tickets', isBracelet: s.step === 'bracelet', isPayment: s.step === 'payment',
       showRunning: s.step === 'bracelet',
+      ovAnim: s.closing ? 'out' : 'in', dlgAnim: s.closing ? (s.step === 'payment' ? 'mtm-panel-out' : 'mtm-pop-out') : (s.step === 'payment' ? 'mtm-panel-in' : 'mtm-pop-in'),
+      qtyOdo: odo(n), bandOdo: odo(s.bandQty), totalOdo: odo(money(pageTotal)), grandOdo: odo(money(grand)),
       ovAlign: s.step === 'payment' ? 'stretch' : 'center', ovJustify: s.step === 'payment' ? 'flex-end' : 'center', ovPad: s.step === 'payment' ? '0' : '24px',
       dlgW: s.step === 'payment' ? '440px' : '460px', dlgH: s.step === 'payment' ? '100%' : 'auto',
       dlgRadius: s.step === 'payment' ? '0' : '24px', dlgShadow: s.step === 'payment' ? '-30px 0 80px rgba(0,0,0,.6)' : '0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,45,45,.08)',
@@ -643,9 +686,21 @@ class Component extends DCLogic {
       toggleProtect: () => this.setState({ protect: !this.state.protect }),
       insInfoOpen: !!s.insInfo, insInfoRing: s.insInfo ? '#ff4a4a' : '#4a4a4a', insInfoBg: s.insInfo ? 'rgba(255,45,45,.15)' : 'transparent',
       toggleInsInfo: () => this.setState({ insInfo: !this.state.insInfo }),
-      lines: lines, grand: money(grand), totalNote: tax ? 'Taxes included' : 'All fees included',
+      lines: lines, grand: money(grand), totalNote: 'Processing fee included',
       protectCost: money(PROTECT * n), bandQty: s.bandQty, bandCost: money(BAND * s.bandQty),
       bandDecDisabled: s.bandQty <= 1, bandDecOpacity: s.bandQty <= 1 ? 0.35 : 1,
+      wave: (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!b || b.disabled) return;
+        const r = b.getBoundingClientRect();
+        const k = b.offsetWidth ? r.width / b.offsetWidth : 1;
+        const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+        const w = b.offsetWidth, h = b.offsetHeight;
+        const d = 2 * Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+        const host = e.currentTarget || b;
+        host.style.setProperty('--wx', x + 'px'); host.style.setProperty('--wy', y + 'px'); host.style.setProperty('--wd', d + 'px');
+        b.setAttribute('data-wave', b.getAttribute('data-wave') === 'a' ? 'b' : 'a');
+      },
       pickMuseum: () => this.setState({ plan: 'museum' }),
       pickComplete: () => this.setState({ plan: 'complete' }),
       dec: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
@@ -655,8 +710,8 @@ class Component extends DCLogic {
       applyCode: () => this.apply(),
       removeCode: () => this.setState({ applied: '', err: '' }),
       buy: () => this.go('bracelet'),
-      close: () => this.go('tickets'),
-      back: () => this.go(STEPS[Math.max(0, idx - 1)][0]),
+      close: () => this.dismiss(),
+      back: () => (idx <= 1 ? this.dismiss() : this.go(STEPS[idx - 1][0])),
       bandDec: () => this.setState({ bandQty: Math.max(1, this.state.bandQty - 1) }),
       bandInc: () => this.setState({ bandQty: Math.min(20, this.state.bandQty + 1) }),
       bandYes: () => this.setState({ bands: this.state.bandQty, step: 'payment' }),
@@ -667,9 +722,9 @@ class Component extends DCLogic {
 </script>
 <script type="text/plain" id="js-mobile">
 const CITIES = {
-  'St. Augustine': { regular: 4599, first: 3449, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
-  'Chicago': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
-  'Los Angeles': { regular: 4849, first: 3649, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
+  'St. Augustine': { regular: 4599, first: 4599, third: 2799, next: 2599, museum: 3299, tax: 0.065, taxLabel: 'Florida sales tax 6.5%' },
+  'Chicago': { regular: 4849, first: 4849, third: 2949, next: 2749, museum: 3499, tax: 0.09, taxLabel: 'Chicago amusement tax 9%' },
+  'Los Angeles': { regular: 4849, first: 4849, third: 2949, next: 2749, museum: 3499, tax: 0, taxLabel: '' }
 };
 const CODES = { MUSEUM10: { pct: 10, label: '10% off' }, GHOST5: { off: 500, label: '$5 off' } };
 const PROTECT = 220;
@@ -681,6 +736,13 @@ const BAND_IMGS = [
   { src: '/_blob/7887d5a4a6ec76b85f551f450718a19a', label: 'Bracelet on stone', alt: 'Protection bracelet on dark stone' }
 ];
 const STEPS = [['tickets', 'Tickets'], ['bracelet', 'Bracelet'], ['payment', 'Payment']];
+function odo(str) {
+  const chars = String(str).split('').reverse();
+  return chars.map((ch, i) => {
+    const num = ch >= '0' && ch <= '9';
+    return { num: num, sym: !num, ch: ch, y: num ? '-' + (9 - +ch) * 10 + '%' : '0', delay: (i * 0.03).toFixed(2) + 's' };
+  });
+}
 function money(c) { return (c < 0 ? '−' : '') + '$' + (Math.abs(c) / 100).toFixed(2); }
 function second(P) { return P.first - Math.round(P.first / 2); }
 function unitPrice(P, plan, i) {
@@ -714,6 +776,19 @@ class Component extends DCLogic {
     if (!CODES[c]) { this.setState({ err: 'This code isn’t valid' }); return; }
     this.setState({ applied: c, code: '', err: '' });
   }
+  tk(key, val) {
+    const m = this._tk || (this._tk = {});
+    const f = m[key] || (m[key] = { v: val, c: 0 });
+    if (f.v !== val) { f.v = val; f.c++; }
+    return f.c % 2 ? 'a' : 'b';
+  }
+  dismiss() {
+    if (this.state.closing) return;
+    this.setState({ closing: true });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => { this.setState({ closing: false }); this.go('tickets'); }, 260);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
   go(step) {
     const s = this.state;
     if (step === 'bracelet') this.setState({ step: step, bandQty: s.bands || s.qty });
@@ -734,10 +809,9 @@ class Component extends DCLogic {
     const protectAmt = s.protect ? PROTECT * n : 0;
     const bandAmt = s.bands * BAND;
     const tax = Math.round(tickets * P.tax);
-    const pageTotal = sub + protectAmt;
+    const pageTotal = sub;
     const grand = tickets + protectAmt + bandAmt + tax;
     const pageLines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
-    if (s.protect) pageLines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
     const lines = tl.map((x) => ({ label: x.label, amount: money(x.amount), color: '#ffffff' }));
     if (promo) lines.push({ label: 'Promo ' + s.applied, amount: money(-disc), color: '#ff9a9a' });
     if (s.protect) lines.push({ label: 'Ticket insurance × ' + n, amount: money(protectAmt), color: '#ffffff' });
@@ -756,11 +830,11 @@ class Component extends DCLogic {
         ? { show: true, text: 'Get 50% OFF your 2nd ticket.', btn: '+ ' + money(second(P)), fn: () => this.setState({ qty: 2 }) }
         : { show: false, text: '', btn: '', fn: null };
     return {
-      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first),
+      museumPrice: money(P.museum), regularPrice: money(P.regular), firstPrice: money(P.first), pairEach: money(Math.round((P.first + second(P)) / 2)),
       showFriend: friend.show, friendText: friend.text, friendBtn: friend.btn, friendAction: friend.fn,
-      pageTotal: money(pageTotal), pageStrike: money(regularEach * n + protectAmt), hasPageStrike: regularEach * n > sub,
+      pageTotal: money(pageTotal), pageStrike: money(regularEach * n), hasPageStrike: regularEach * n > sub,
       pageLines: pageLines,
-      taxNote: P.tax ? 'All fees included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' is added at checkout' : 'All fees included · no tax on admission',
+      taxNote: P.tax ? 'Processing fee included · ' + P.taxLabel.replace(/ \d.*%$/, '') + ' added at checkout' : 'Processing fee included',
       hasNudge: bundle && n >= 2 && n < 10,
       nudgeTitle: n === 2 ? 'Add one more for a friend' : 'Add another ticket',
       nudgeSub: n === 2 ? '3rd ticket price' : 'Every next ticket price',
@@ -782,6 +856,8 @@ class Component extends DCLogic {
       bandWord: s.bandQty === 1 ? 'bracelet' : 'bracelets',
       showModal: s.step !== 'tickets', isBracelet: s.step === 'bracelet', isPayment: s.step === 'payment',
       showRunning: s.step === 'bracelet',
+      ovAnim: s.closing ? 'out' : 'in', dlgAnim: s.closing ? 'mtm-sheet-out' : 'mtm-sheet-in',
+      qtyOdo: odo(n), bandOdo: odo(s.bandQty), totalOdo: odo(money(pageTotal)), grandOdo: odo(money(grand)),
       ovAlign: s.step === 'payment' ? 'stretch' : 'center', ovJustify: s.step === 'payment' ? 'flex-end' : 'center', ovPad: s.step === 'payment' ? '0' : '24px',
       dlgW: s.step === 'payment' ? '440px' : '460px', dlgH: s.step === 'payment' ? '100%' : 'auto',
       dlgRadius: s.step === 'payment' ? '0' : '24px', dlgShadow: s.step === 'payment' ? '-30px 0 80px rgba(0,0,0,.6)' : '0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,45,45,.08)',
@@ -791,9 +867,21 @@ class Component extends DCLogic {
       toggleProtect: () => this.setState({ protect: !this.state.protect }),
       insInfoOpen: !!s.insInfo, insInfoRing: s.insInfo ? '#ff4a4a' : '#4a4a4a', insInfoBg: s.insInfo ? 'rgba(255,45,45,.15)' : 'transparent',
       toggleInsInfo: () => this.setState({ insInfo: !this.state.insInfo }),
-      lines: lines, grand: money(grand), totalNote: tax ? 'Taxes included' : 'All fees included',
+      lines: lines, grand: money(grand), totalNote: 'Processing fee included',
       protectCost: money(PROTECT * n), bandQty: s.bandQty, bandCost: money(BAND * s.bandQty),
       bandDecDisabled: s.bandQty <= 1, bandDecOpacity: s.bandQty <= 1 ? 0.35 : 1,
+      wave: (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!b || b.disabled) return;
+        const r = b.getBoundingClientRect();
+        const k = b.offsetWidth ? r.width / b.offsetWidth : 1;
+        const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+        const w = b.offsetWidth, h = b.offsetHeight;
+        const d = 2 * Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+        const host = e.currentTarget || b;
+        host.style.setProperty('--wx', x + 'px'); host.style.setProperty('--wy', y + 'px'); host.style.setProperty('--wd', d + 'px');
+        b.setAttribute('data-wave', b.getAttribute('data-wave') === 'a' ? 'b' : 'a');
+      },
       pickMuseum: () => this.setState({ plan: 'museum' }),
       pickComplete: () => this.setState({ plan: 'complete' }),
       dec: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
@@ -803,8 +891,8 @@ class Component extends DCLogic {
       applyCode: () => this.apply(),
       removeCode: () => this.setState({ applied: '', err: '' }),
       buy: () => this.go('bracelet'),
-      close: () => this.go('tickets'),
-      back: () => this.go(STEPS[Math.max(0, idx - 1)][0]),
+      close: () => this.dismiss(),
+      back: () => (idx <= 1 ? this.dismiss() : this.go(STEPS[idx - 1][0])),
       bandDec: () => this.setState({ bandQty: Math.max(1, this.state.bandQty - 1) }),
       bandInc: () => this.setState({ bandQty: Math.min(20, this.state.bandQty + 1) }),
       bandYes: () => this.setState({ bands: this.state.bandQty, step: 'payment' }),
@@ -851,7 +939,7 @@ class Component extends DCLogic {
       if (name.startsWith('hint-')) continue;
       const ex = EXACT.exec(val);
       if (/^on[a-z]+$/.test(name)) {
-        if (ex) { const fn = look(ex[1], scope); if (typeof fn === 'function') { let ev = name.slice(2); if (ev === 'change') ev = 'input'; el.addEventListener(ev, fn); } }
+        if (ex) { const fn = look(ex[1], scope); if (typeof fn === 'function') { let ev = name.slice(2); if (ev === 'change') ev = 'input'; (el.__h || (el.__h = {}))[ev] = fn; el.addEventListener(ev, (e) => el.__h[ev] && el.__h[ev](e)); } }
         continue;
       }
       if (ex) {
@@ -866,6 +954,21 @@ class Component extends DCLogic {
     for (const c of n.childNodes) walk(c, scope, el.childNodes ? { push: (x) => el.appendChild(x) } : out);
     out.push(el);
   }
+  function morph(a, b) {
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    const keep = a.style ? ['--wx', '--wy', '--wd'].map((k) => [k, a.style.getPropertyValue(k)]) : [];
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && at.name !== 'data-wave') a.removeAttribute(at.name);
+    for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    keep.forEach(([k, v]) => { if (v) a.style.setProperty(k, v); });
+    if (a.tagName === 'INPUT') { const v = b.getAttribute('value') || ''; if (a.value !== v) a.value = v; }
+    a.__h = b.__h;
+    kids(a, b);
+  }
+  function kids(a, b) {
+    const an = [...a.childNodes], bn = [...b.childNodes];
+    bn.forEach((n, i) => { const o = an[i]; if (o && o.nodeName === n.nodeName && o.nodeType === n.nodeType) morph(o, n); else if (o) a.replaceChild(n, o); else a.appendChild(n); });
+    for (let i = bn.length; i < an.length; i++) a.removeChild(an[i]);
+  }
   window.mountDC = function (mount, tplId, jsId, props) {
     const tpl = document.getElementById(tplId).content;
     const Component = new Function('DCLogic', document.getElementById(jsId).textContent + '\nreturn Component;')(DCLogic);
@@ -876,7 +979,7 @@ class Component extends DCLogic {
       const vals = inst.renderVals();
       const frag = document.createDocumentFragment();
       for (const c of tpl.childNodes) walk(c, vals, { push: (x) => frag.appendChild(x) });
-      mount.replaceChildren(frag);
+      if (inst._mounted) kids(mount, frag); else { mount.replaceChildren(frag); inst._mounted = true; }
       if (id) { const e = document.getElementById(id); if (e) { e.focus(); if (sel) try { e.setSelectionRange(sel[0], sel[1]); } catch (_) {} } }
     };
     inst._render();
